@@ -1,0 +1,68 @@
+.subscriptionsForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.subscriptionsForm .field {
+    margin: 0;
+}
+
+.subscriptionsFormName,
+.subscriptionsFormNotes,
+.subscriptionsFormActive,
+.subscriptionsFormMandatory,
+.subscriptionsFormNoCategories {
+    grid-column: 1 / -1;
+}
+
+.subscriptionsFormHint {
+    margin-top: 0.1rem;
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.subscriptionsFormActive {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+    cursor: pointer;
+}
+
+.subscriptionsFormActive input {
+    margin-top: 0.2rem;
+}
+
+.subscriptionsFormActive span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.subscriptionsFormActive strong {
+    color: var(--global-text);
+    font-size: 0.85rem;
+}
+
+.subscriptionsFormActive small {
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+}
+
+@media screen and (max-width: 640px) {
+    .subscriptionsForm {
+        grid-template-columns: 1fr;
+    }
+    .subscriptionsFormName,
+    .subscriptionsFormNotes,
+    .subscriptionsFormActive,
+    .subscriptionsFormMandatory,
+    .subscriptionsFormNoCategories {
+        grid-column: auto;
+    }
+}

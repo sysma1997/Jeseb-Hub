@@ -229,6 +229,165 @@ export class EmailTemplates {
                 </body>
             </html>`;
     }
+    static DebtDueSoonEmail(translator: TranslatorRepository, name: string, item: {
+        person: string;
+        type: boolean;
+        amount: string;
+        dueDate: Date;
+        days: number;
+    }): string {
+        const locale: string = (translator.getLocale() === "es") ? "es" : "en";
+        const date: string = new Intl.DateTimeFormat(locale, {
+            day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+        }).format(item.dueDate);
+        const days: string = (item.days < 0) ? 
+            translator.translate("notifications.email.daysOverdue", { count: Math.abs(item.days) }) : 
+            (item.days === 0) ? translator.translate("notifications.email.daysToday") : 
+                (item.days === 1) ? translator.translate("notifications.email.daysTomorrow") : 
+                    translator.translate("notifications.email.daysIn", { count: item.days });
+        const messageKey: string = (item.type) ? 
+            "notifications.email.receivable" : "notifications.email.payable";
+        const link: string = `${FRONTEND_URL}/${locale}/debts`;
+
+        return `<!DOCTYPE html>
+            <html>
+                <head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>${translator.translate("notifications.email.title")}</title>
+                    <style>${this.Style}</style>
+                </head>
+                <body>
+                <div class="container">
+                    <h1>${translator.translate("notifications.email.title")}</h1>
+                    <div class="greeting">🔔 ${translator.translate("users.email.shared.hi", { name })}</div>
+                    <p>${translator.translate(messageKey, {
+                        person: item.person, 
+                        amount: item.amount, 
+                        date: date, 
+                        days: days
+                    })}</p>
+                    <div style="text-align: center;">
+                        <a href="${link}" class="btn">${translator.translate("notifications.email.action")}</a>
+                    </div>
+                    <hr>
+                    <div class="footer">
+                        <p>${translator.translate("notifications.email.footer")}</p>
+                        <p style="margin-top: 8px;">
+                            <a href="${FRONTEND_URL}/${locale}/profile" style="color: #06816f; text-decoration: none;">
+                                ${translator.translate("notifications.email.manage")}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                </body>
+            </html>`;
+    }
+    static BudgetAlertEmail(translator: TranslatorRepository, name: string, item: {
+        category: string;
+        period: string;
+        amount: string;
+        spent: string;
+        percent: number;
+        status: "near" | "exceeded";
+    }): string {
+        const locale: string = (translator.getLocale() === "es") ? "es" : "en";
+        const messageKey: string = (item.status === "exceeded") ? 
+            "notifications.email.budgetExceeded" : 
+            "notifications.email.budgetNear";
+        const link: string = `${FRONTEND_URL}/${locale}/budgets?period=${encodeURIComponent(item.period)}`;
+
+        return `<!DOCTYPE html>
+            <html>
+                <head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>${translator.translate("notifications.email.budgetTitle")}</title>
+                    <style>${this.Style}</style>
+                </head>
+                <body>
+                <div class="container">
+                    <h1>${translator.translate("notifications.email.budgetTitle")}</h1>
+                    <div class="greeting">📊 ${translator.translate("users.email.shared.hi", { name })}</div>
+                    <p>${translator.translate(messageKey, {
+                        category: item.category, 
+                        period: item.period, 
+                        amount: item.amount, 
+                        spent: item.spent, 
+                        percent: item.percent
+                    })}</p>
+                    <div style="text-align: center;">
+                        <a href="${link}" class="btn">${translator.translate("notifications.email.budgetAction")}</a>
+                    </div>
+                    <hr>
+                    <div class="footer">
+                        <p>${translator.translate("notifications.email.budgetFooter")}</p>
+                        <p style="margin-top: 8px;">
+                            <a href="${FRONTEND_URL}/${locale}/profile" style="color: #06816f; text-decoration: none;">
+                                ${translator.translate("notifications.email.manage")}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                </body>
+            </html>`;
+    }
+    static SubscriptionDueSoonEmail(translator: TranslatorRepository, name: string, item: {
+        name: string;
+        amount: string;
+        nextChargeDate: Date;
+        days: number;
+    }): string {
+        const locale: string = (translator.getLocale() === "es") ? "es" : "en";
+        const date: string = new Intl.DateTimeFormat(locale, {
+            day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+        }).format(item.nextChargeDate);
+        const days: string = (item.days < 0) ? 
+            translator.translate("notifications.email.daysOverdue", { 
+                count: Math.abs(item.days) 
+            }) : 
+            (item.days === 0) ? translator.translate("notifications.email.daysToday") : 
+                (item.days === 1) ? translator.translate(
+                    "notifications.email.daysTomorrow") : 
+                    translator.translate("notifications.email.daysIn", { 
+                        count: item.days 
+                    });
+        const link: string = `${FRONTEND_URL}/${locale}/subscriptions`;
+
+        return `<!DOCTYPE html>
+            <html>
+                <head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>${translator.translate("notifications.email.subscriptionTitle")}</title>
+                    <style>${this.Style}</style>
+                </head>
+                <body>
+                <div class="container">
+                    <h1>${translator.translate("notifications.email.subscriptionTitle")}</h1>
+                    <div class="greeting">🔁 ${translator.translate("users.email.shared.hi", { name })}</div>
+                    <p>${translator.translate("notifications.email.subscriptionBody", {
+                        name: item.name, 
+                        amount: item.amount, 
+                        date: date, 
+                        days: days
+                    })}</p>
+                    <div style="text-align: center;">
+                        <a href="${link}" class="btn">${translator.translate("notifications.email.subscriptionAction")}</a>
+                    </div>
+                    <hr>
+                    <div class="footer">
+                        <p>${translator.translate("notifications.email.subscriptionFooter")}</p>
+                        <p style="margin-top: 8px;">
+                            <a href="${FRONTEND_URL}/${locale}/profile" style="color: #06816f; text-decoration: none;">
+                                ${translator.translate("notifications.email.manage")}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                </body>
+            </html>`;
+    }
     static TwoFactorCodeEmail(translator: TranslatorRepository, name: string, code: string, messageKey: string = "users.email.twoFactorCode"): string {
         return `<!DOCTYPE html>
             <html>

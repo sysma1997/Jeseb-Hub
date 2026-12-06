@@ -357,6 +357,18 @@ export const Detail = () => {
                   : t("debt.detail.noDueDate")}
               </span>
             </div>
+            {debt.dueDate && debt.reminderDaysBefore !== undefined && (
+              <div className="debtDetailItem">
+                <span className="debtDetailLabel">{t("debt.reminderDays")}</span>
+                <span className="debtDetailValue">
+                  {debt.reminderDaysBefore === 0
+                    ? t("debt.detail.reminderOnDueDate")
+                    : t("debt.detail.reminderDaysBefore", {
+                        days: debt.reminderDaysBefore,
+                      })}
+                </span>
+              </div>
+            )}
           </div>
 
           {debt.description && (

@@ -1,5 +1,5 @@
 import { User } from "./User";
-import type { UserConfig } from "./User";
+import type { NotificationPreferencesInput, UserConfig } from "./User";
 
 export interface UserRepository {
     register(user: User): Promise<void>;
@@ -10,6 +10,7 @@ export interface UserRepository {
     updateEmail(id: string, email: string): Promise<void>;
     updatePassword(id: string, currentPassword: string, newPassword: string): Promise<void>;
     updateTwoStep(id: string, config: UserConfig): Promise<void>;
+    updateNotifications(id: string, preferences: NotificationPreferencesInput): Promise<void>;
 
     deleteAllData(id: string): Promise<void>;
     

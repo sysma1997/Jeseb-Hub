@@ -1,0 +1,191 @@
+.subscriptionDashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 30px;
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.subscriptionDashboard.is-loading {
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.subscriptionDashboard.is-loading p {
+    margin: 0;
+}
+
+.subscriptionDashboardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.subscriptionDashboardTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.subscriptionDashboardIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(0, 168, 150, 0.14);
+    color: #0f766e;
+}
+
+.subscriptionDashboardLink {
+    color: var(--global-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.subscriptionDashboardLink:hover {
+    text-decoration: underline;
+}
+
+.subscriptionDashboardStats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.subscriptionDashboardStats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.subscriptionDashboardLabel {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.subscriptionDashboardStats strong {
+    color: var(--global-text);
+    font-size: 1.1rem;
+}
+
+.subscriptionDashboardStats small {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+}
+
+.subscriptionDashboardBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.subscriptionDashboardBadge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.subscriptionDashboardBadge.overdue {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.subscriptionDashboardBadge.paused {
+    color: var(--global-text-muted);
+    background: var(--global-hover);
+}
+
+.subscriptionDashboardList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.subscriptionDashboardList li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.subscriptionDashboardItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.subscriptionDashboardName {
+    color: var(--global-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.subscriptionDashboardStatus {
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.subscriptionDashboardStatus.upcoming {
+    color: #0f766e;
+    background: rgba(0, 168, 150, 0.12);
+}
+
+.subscriptionDashboardStatus.today,
+.subscriptionDashboardStatus.overdue {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.16);
+}
+
+.subscriptionDashboardStatus.overdue {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.subscriptionDashboardItemMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+}
+
+.subscriptionDashboardItemMeta strong {
+    margin-left: auto;
+    color: var(--global-text);
+    font-size: 0.82rem;
+}
+
+@media screen and (max-width: 640px) {
+    .subscriptionDashboardStats {
+        grid-template-columns: 1fr;
+    }
+}

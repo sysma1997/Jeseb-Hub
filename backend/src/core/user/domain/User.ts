@@ -104,5 +104,46 @@ export interface UserConfig {
     twoStep: {
         active: boolean, 
         type: string
-    }
+    };
+    notifications?: NotificationConfig;
+    // idioma con el que se generan los correos en segundo plano
+    locale?: "en" | "es";
+    // zona horaria IANA para no enviar correos de madrugada
+    timeZone?: string;
+}
+export interface NotificationConfig {
+    // canales comunes a todos los avisos (deudas, presupuestos, etc.)
+    channels: {
+        inApp: boolean;
+        email: boolean;
+    };
+    debtDueSoon: {
+        // valor con el que se prerrellena el formulario de deudas
+        defaultDaysBefore: number;
+    };
+}
+export interface NotificationPreferencesInput {
+    inApp: boolean;
+    email: boolean;
+    defaultDaysBefore: number;
+    locale?: "en" | "es";
+    timeZone?: string;
+}
+export const DefaultDebtNotificationDays: number = 3;
+export function getNotificationConfig(config?: UserConfig): NotificationConfig {
+    // versiones anteriores guardaban inApp/email dentro de debtDueSoon; se
+    // mantiene la lectura para no perder las preferencias ya guardadas
+    const notifications = config?.notifications as any;
+    const channels = notifications?.channels;
+    const debtDueSoon = notifications?.debtDueSoon;
+
+    return {
+        channels: {
+            inApp: channels?.inApp ?? debtDueSoon?.inApp ?? true,
+            email: channels?.email ?? debtDueSoon?.email ?? false
+        },
+        debtDueSoon: {
+            defaultDaysBefore: debtDueSoon?.defaultDaysBefore ?? DefaultDebtNotificationDays
+        }
+    };
 }

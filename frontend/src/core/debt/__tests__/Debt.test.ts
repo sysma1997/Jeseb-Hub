@@ -44,6 +44,30 @@ describe("Debt", () => {
             undefined, new Date(Date.UTC(2026, 0, 9)))).toThrow();
     });
 
+    it("keeps the reminder days when serializing and parsing", () => {
+        const dueDate = new Date(Date.UTC(2026, 2, 10));
+        const debt = new Debt("Ana", true, 100, date, "debt-1", undefined, 
+            undefined, dueDate, 0, 0, undefined, 3);
+
+        expect(debt.reminderDaysBefore).toBe(3);
+        expect(debt.toDto().reminderDaysBefore).toBe(3);
+
+        const parsed = Debt.FromDto({
+            ...debt.toDto(),
+            id: "debt-1",
+            date: "2026-01-10T12:00:00Z",
+            dueDate: "2026-03-10T12:00:00Z"
+        });
+        expect(parsed.reminderDaysBefore).toBe(3);
+    });
+
+    it("rejects a reminder without a due date or out of range", () => {
+        expect(() => new Debt("Ana", true, 100, date, "debt-1", undefined, 
+            undefined, undefined, 0, 0, undefined, 3)).toThrow();
+        expect(() => new Debt("Ana", true, 100, date, "debt-1", undefined, 
+            undefined, new Date(Date.UTC(2026, 2, 10)), 0, 0, undefined, 366)).toThrow();
+    });
+
     it("converts an API dto and serializes dates in UTC", () => {
         const debt = Debt.FromDto({
             id: "debt-1",
@@ -55,7 +79,8 @@ describe("Debt", () => {
             paidAmount: 20.5,
             pendingAmount: 100,
             status: "pending",
-            paymentCount: 1
+            paymentCount: 1,
+            reminderDaysBefore: null
         });
 
         expect(debt.pendingAmount).toBe(100);

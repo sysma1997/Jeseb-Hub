@@ -32,6 +32,7 @@ describe("Debt Prisma Repository", () => {
             id, idUser, 
             person: "Ana", type: true, 
             amount: Decimal("12.50"), date, dueDate, 
+            reminderDaysBefore: null, 
             description: "Loan"
         });
 
@@ -41,6 +42,7 @@ describe("Debt Prisma Repository", () => {
                 id, idUser, 
                 person: "Ana", type: true, 
                 amount: "12.50", date, dueDate, 
+                reminderDaysBefore: null, 
                 description: "Loan"
             }
         });
@@ -54,6 +56,7 @@ describe("Debt Prisma Repository", () => {
             id, idUser, 
             person: "Ana", type: false, 
             amount: Decimal("150.00"), date, dueDate, 
+            reminderDaysBefore: null, 
             description: "Credit card"
         });
 
@@ -63,6 +66,7 @@ describe("Debt Prisma Repository", () => {
             data: {
                 person: "Ana", type: false, 
                 amount: "150.00", date, dueDate, 
+                reminderDaysBefore: null, 
                 description: "Credit card"
             }
         });

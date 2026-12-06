@@ -16,6 +16,7 @@
 }
 
 .debtFormTypeHint,
+.debtFormReminder,
 .debtFormDescription,
 .debtFormMandatory {
     grid-column: 1 / -1;
@@ -33,6 +34,7 @@
         grid-template-columns: 1fr;
     }
     .debtFormTypeHint,
+    .debtFormReminder,
     .debtFormDescription,
     .debtFormMandatory {
         grid-column: auto;

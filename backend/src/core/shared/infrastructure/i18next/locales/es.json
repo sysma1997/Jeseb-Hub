@@ -34,6 +34,8 @@
             "dateRequired": "La fecha de la deuda es requerida.",
             "dueDateInvalid": "La fecha de vencimiento no es válida.",
             "dueDateBeforeDate": "La fecha de vencimiento no puede ser anterior a la fecha de la deuda.",
+            "reminderDaysInvalid": "Los días de recordatorio deben ser un número entero entre 0 y 365.",
+            "reminderRequiresDueDate": "Un recordatorio requiere una fecha de vencimiento.",
             "paidAmountInvalid": "El monto abonado no es válido.",
             "amountBelowPaid": "El monto no puede ser menor que lo ya abonado ({{paid}}).",
             "notFound": "Deuda no encontrada.",
@@ -193,6 +195,108 @@
             }
         }
     }, 
+    "budgets": {
+        "errors": {
+            "idRequired": "El id es requerido.",
+            "categoryRequired": "La categoría es requerida.",
+            "categoryNotFound": "La categoría '{{category}}' no existe.",
+            "periodRequired": "El periodo es requerido.",
+            "periodInvalid": "El periodo debe tener el formato YYYY-MM.",
+            "amountRequired": "El monto del presupuesto debe ser mayor que 0.",
+            "amountInvalid": "El monto del presupuesto no es válido.",
+            "alertPercentInvalid": "El porcentaje de aviso debe ser un número entero entre 1 y 100.",
+            "alreadyExists": "Ya existe un presupuesto para '{{category}}' en {{period}}.",
+            "notFound": "Presupuesto no encontrado.",
+            "samePeriod": "El periodo de origen y el de destino deben ser diferentes.",
+            "noBudgetsToCopy": "No hay presupuestos en {{period}} para copiar."
+        },
+        "success": {
+            "budgetAdded": "Presupuesto agregado correctamente.",
+            "budgetUpdated": "Presupuesto actualizado correctamente.",
+            "budgetDeleted": "Presupuesto eliminado correctamente.",
+            "budgetsCopied": "Presupuestos copiados: {{count}}."
+        }
+    }, 
+    "savings": {
+        "errors": {
+            "idRequired": "El id es requerido.",
+            "nameRequired": "El nombre de la meta es requerido.",
+            "targetAmountRequired": "El monto objetivo debe ser mayor que 0.",
+            "targetDateInvalid": "La fecha objetivo no es válida.",
+            "notFound": "Meta de ahorro no encontrada.",
+            "goalRequired": "La meta de ahorro es requerida.",
+            "contributionAmountRequired": "El aporte debe ser mayor que 0.",
+            "contributionDateInvalid": "La fecha del aporte no es válida.",
+            "contributionNotFound": "Aporte no encontrado."
+        },
+        "success": {
+            "goalAdded": "Meta de ahorro agregada correctamente.",
+            "goalUpdated": "Meta de ahorro actualizada correctamente.",
+            "goalDeleted": "Meta de ahorro eliminada correctamente.",
+            "contributionAdded": "Aporte agregado correctamente.",
+            "contributionDeleted": "Aporte eliminado correctamente."
+        }
+    }, 
+    "subscriptions": {
+        "errors": {
+            "idRequired": "El id es requerido.",
+            "nameRequired": "El nombre de la suscripción es requerido.",
+            "amountRequired": "El monto de la suscripción debe ser mayor que 0.",
+            "frequencyInvalid": "La frecuencia no es válida.",
+            "categoryRequired": "La categoría es requerida.",
+            "categoryNotFound": "La categoría '{{category}}' no existe.",
+            "nextChargeDateRequired": "La próxima fecha de cobro es requerida.",
+            "nextChargeDateInvalid": "La próxima fecha de cobro no es válida.",
+            "reminderDaysInvalid": "Los días de recordatorio deben ser un número entero entre 0 y 365.",
+            "notFound": "Suscripción no encontrada."
+        },
+        "success": {
+            "added": "Suscripción agregada correctamente.",
+            "updated": "Suscripción actualizada correctamente.",
+            "deleted": "Suscripción eliminada correctamente."
+        }
+    },
+    "notifications": {
+        "errors": {
+            "idsRequired": "Selecciona al menos una notificación.",
+            "inAppInvalid": "La configuración de notificaciones en la app no es válida.",
+            "emailInvalid": "La configuración de notificaciones por correo no es válida.",
+            "emailNotConfigured": "El envío de correos no está configurado en este servidor.",
+            "defaultDaysInvalid": "Los días de recordatorio por defecto deben ser un número entero entre 0 y 365.",
+            "localeInvalid": "El idioma de las notificaciones no es válido.",
+            "timeZoneInvalid": "La zona horaria no es válida."
+        },
+        "success": {
+            "read": "Notificaciones marcadas como leídas.",
+            "allRead": "Todas las notificaciones marcadas como leídas.",
+            "preferencesUpdated": "Preferencias de notificaciones actualizadas correctamente."
+        },
+        "email": {
+            "subject": "Deuda próxima a vencer",
+            "title": "Deuda próxima a vencer",
+            "receivable": "{{person}} te debe {{amount}} y vence el {{date}} ({{days}}).",
+            "payable": "Debes {{amount}} a {{person}} y vence el {{date}} ({{days}}).",
+            "daysToday": "hoy",
+            "daysTomorrow": "mañana",
+            "daysIn": "en {{count}} días",
+            "daysOverdue": "vencida hace {{count}} días",
+            "action": "Ver deudas",
+            "footer": "Recibes este correo porque activaste los recordatorios de deudas en Jeseb Hub.",
+            "manage": "Gestionar preferencias de notificaciones",
+            "budgetTitle": "Aviso de presupuesto",
+            "budgetNearSubject": "Presupuesto cerca de su límite",
+            "budgetExceededSubject": "Presupuesto superado",
+            "budgetNear": "{{category}} está al {{percent}}% de su presupuesto de {{amount}} para {{period}} ({{spent}} gastados).",
+            "budgetExceeded": "{{category}} superó su presupuesto de {{amount}} para {{period}}: {{spent}} gastados.",
+            "budgetAction": "Ver presupuestos",
+            "budgetFooter": "Recibes este correo porque activaste los avisos de presupuesto en Jeseb Hub.",
+            "subscriptionSubject": "Próximo cobro recurrente",
+            "subscriptionTitle": "Próximo cobro recurrente",
+            "subscriptionBody": "{{name}} tiene un cobro de {{amount}} programado para el {{date}} ({{days}}).",
+            "subscriptionAction": "Ver suscripciones",
+            "subscriptionFooter": "Recibes este correo porque activaste los recordatorios de cobros recurrentes en Jeseb Hub."
+        }
+    },
     "report": {
         "generate": {
             "dateInitRequired": "La fecha desde cual para generar el reporte es requerida.", 

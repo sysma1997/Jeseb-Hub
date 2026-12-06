@@ -23,6 +23,11 @@ model User {
     debts Debt[]
     debtPayments DebtPayment[]
     sessions Session[]
+    notifications Notification[]
+    budgets Budget[]
+    savingsGoals SavingsGoal[]
+    savingsContributions SavingsContribution[]
+    subscriptions Subscription[]
 
     @@map("users")
 }
@@ -107,6 +112,8 @@ model Debt {
     amount Decimal @storage.Decimal(65, 2)
     date DateTime @default(now()) @storage.Timestamptz(3)
     dueDate DateTime? @storage.Timestamptz(3)
+    // dias de antelacion con los que se recuerda esta deuda. null = sin recordatorio
+    reminderDaysBefore Int?
     description String?
 
     user User @relation(fields: [idUser], references: [id])
@@ -117,6 +124,8 @@ model Debt {
     @@index([idUser, person])
     // el resumen y el filtro de vencidas miran dueDate
     @@index([idUser, dueDate])
+    // el barrido de recordatorios busca por dueDate en todos los usuarios
+    @@index([dueDate])
     @@map("debts")
 }
 model DebtPayment {
@@ -141,4 +150,122 @@ model DebtPayment {
     @@index([idUser, date(sort: Desc)])
     @@index([idAccount])
     @@map("debt_payments")
+}
+model Notification {
+    id String @id @default(uuid())
+    idUser String
+    // tipo de aviso: "debt.dueSoon", "budget.nearLimit", "budget.exceeded";
+    // deja espacio a gastos recurrentes y metas sin cambiar la tabla
+    kind String
+    // evita duplicados: una notificacion por usuario, entidad y fecha relevante
+    dedupeKey String
+    // datos estructurados para renderizar en la app y en el correo
+    data Json
+    // la notificacion puede existir solo para correo, sin aparecer en la campana
+    inApp Boolean @default(true)
+    createdAt DateTime @default(now()) @storage.Timestamptz(3)
+    readAt DateTime? @storage.Timestamptz(3)
+    // none | pending | sent | failed | skipped
+    emailStatus String @default("none")
+    emailSentAt DateTime? @storage.Timestamptz(3)
+    emailAttempts Int @default(0)
+    emailLastAttemptAt DateTime? @storage.Timestamptz(3)
+
+    user User @relation(fields: [idUser], references: [id])
+
+    @@unique([idUser, dedupeKey])
+    @@index([idUser, createdAt(sort: Desc)])
+    @@index([idUser, readAt])
+    // el despachador busca correos pendientes sin recorrer toda la tabla
+    @@index([emailStatus, createdAt])
+    @@map("notifications")
+}
+model Budget {
+    id String @id @default(uuid())
+    idUser String
+    // la categoria se guarda por nombre porque las transacciones usan el mismo
+    // criterio y asi el presupuesto compara contra los reportes existentes
+    category String
+    // periodo mensual en formato YYYY-MM, calculado en UTC
+    period String
+    amount Decimal @storage.Decimal(65, 2)
+    // porcentaje del limite a partir del cual se avisa (1-100)
+    alertPercent Int @default(80)
+    createdAt DateTime @default(now()) @storage.Timestamptz(3)
+    updatedAt DateTime @updatedAt @storage.Timestamptz(3)
+
+    user User @relation(fields: [idUser], references: [id])
+
+    // un presupuesto por categoria y mes para cada usuario
+    @@unique([idUser, category, period])
+    // el listado y el resumen siempre filtran por usuario y periodo
+    @@index([idUser, period])
+    @@map("budgets")
+}
+model SavingsGoal {
+    id String @id @default(uuid())
+    idUser String
+    name String
+    // monto objetivo en DECIMAL; el dominio trabaja en centavos enteros
+    targetAmount Decimal @storage.Decimal(65, 2)
+    // fecha objetivo opcional, normalizada en UTC
+    targetDate DateTime? @storage.Timestamptz(3)
+    createdAt DateTime @default(now()) @storage.Timestamptz(3)
+    updatedAt DateTime @updatedAt @storage.Timestamptz(3)
+
+    user User @relation(fields: [idUser], references: [id])
+    contributions SavingsContribution[]
+
+    // el listado siempre filtra por usuario y muestra primero lo mas reciente
+    @@index([idUser, createdAt(sort: Desc)])
+    @@index([idUser, targetDate])
+    @@map("savings_goals")
+}
+model SavingsContribution {
+    id String @id @default(uuid())
+    // se repite idUser para filtrar aportes por usuario sin depender del join
+    idUser String
+    idGoal String
+    amount Decimal @storage.Decimal(65, 2)
+    date DateTime @default(now()) @storage.Timestamptz(3)
+    note String?
+    createdAt DateTime @default(now()) @storage.Timestamptz(3)
+
+    user User @relation(fields: [idUser], references: [id])
+    goal SavingsGoal @relation(fields: [idGoal], references: [id], onDelete: Cascade)
+
+    // el historial consulta idUser + idGoal ordenando por fecha
+    @@index([idUser, idGoal, date(sort: Desc)])
+    @@index([idUser, date(sort: Desc)])
+    // acelera el borrado en cascade cuando se elimina una meta
+    @@index([idGoal])
+    @@map("savings_contributions")
+}
+model Subscription {
+    id String @id @default(uuid())
+    idUser String
+    name String
+    // monto de cada cobro en DECIMAL; el dominio trabaja en centavos enteros
+    amount Decimal @storage.Decimal(65, 2)
+    // weekly | biweekly | monthly | quarterly | semiannual | yearly
+    frequency String
+    // la categoria se guarda por nombre igual que en presupuestos y transacciones
+    category String
+    // proximo cobro normalizado en UTC
+    nextChargeDate DateTime @storage.Timestamptz(3)
+    // permite pausar sin perder la configuracion ni el historial de avisos
+    active Boolean @default(true)
+    // dias de antelacion para el recordatorio. null = sin recordatorio
+    reminderDaysBefore Int?
+    notes String?
+    createdAt DateTime @default(now()) @storage.Timestamptz(3)
+    updatedAt DateTime @updatedAt @storage.Timestamptz(3)
+
+    user User @relation(fields: [idUser], references: [id])
+
+    // el listado filtra por usuario y ordena por proxima fecha de cobro
+    @@index([idUser, nextChargeDate])
+    // el barrido de recordatorios busca suscripciones activas por fecha
+    @@index([active, nextChargeDate])
+    @@map("subscriptions")
 }

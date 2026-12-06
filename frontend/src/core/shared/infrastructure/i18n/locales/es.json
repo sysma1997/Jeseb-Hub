@@ -169,6 +169,258 @@
         },
         "balance": "Saldo"
     },
+    "budget": {
+        "title": "Presupuestos",
+        "subtitle": "Define un límite mensual para cada categoría y consulta cuánto te queda disponible.",
+        "addButton": "Agregar presupuesto",
+        "previousMonth": "Mes anterior",
+        "nextMonth": "Mes siguiente",
+        "copyPrevious": "Copiar mes anterior",
+        "copyTitle": "Copiar mes anterior",
+        "copyConfirm": "¿Copiar los presupuestos de {{from}} a {{to}}? Las categorías que ya existan en {{to}} se conservarán.",
+        "copyResponse": "Presupuestos copiados: {{count}}.",
+        "summary": {
+            "budgeted": "Presupuestado",
+            "spent": "Gastado",
+            "remaining": "Disponible",
+            "over": "Excedido",
+            "unbudgeted": "Sin presupuesto",
+            "count": "Presupuestos: {{count}}",
+            "nearCount": "{{count}} cerca",
+            "exceededCount": "{{count}} excedidos"
+        },
+        "status": {
+            "ok": "En orden",
+            "near": "Cerca del límite",
+            "exceeded": "Excedido"
+        },
+        "ofAmount": "de {{amount}}",
+        "progressLabel": "Progreso del presupuesto de {{category}}",
+        "remaining": "Quedan {{amount}}",
+        "overBy": "{{amount}} por encima",
+        "alertAt": "Aviso al {{percent}}%",
+        "transactions": "Transacciones: {{count}}",
+        "percentUsed": "{{percent}}% usado",
+        "add": {
+            "response": "Presupuesto agregado correctamente."
+        },
+        "update": {
+            "response": "Presupuesto actualizado correctamente."
+        },
+        "delete": {
+            "title": "Eliminar presupuesto",
+            "confirm": "¿Eliminar el presupuesto de '{{category}}' en {{period}}?",
+            "response": "Presupuesto eliminado correctamente."
+        },
+        "empty": {
+            "title": "No hay presupuestos para este mes",
+            "description": "Crea un límite mensual para una categoría y compáralo con tus gastos.",
+            "action": "Crear presupuesto"
+        },
+        "form": {
+            "addTitle": "Agregar presupuesto",
+            "updateTitle": "Actualizar presupuesto",
+            "category": "Categoría",
+            "categoryRequired": "Selecciona una categoría.",
+            "period": "Mes",
+            "periodRequired": "Selecciona un mes válido.",
+            "amount": "Monto límite",
+            "amountRequired": "El límite debe ser mayor que 0.",
+            "alertPercent": "Porcentaje de aviso",
+            "alertPercentHint": "El presupuesto se destaca cuando el gasto alcanza este porcentaje del límite.",
+            "alertPercentInvalid": "El porcentaje de aviso debe ser un número entero entre 1 y 100.",
+            "noCategories": "No hay categorías disponibles",
+            "noCategoriesHint": "Crea primero una categoría para asignarle un presupuesto.",
+            "mandatory": "Los campos con el simbolo (*) son obligatorios."
+        },
+        "dashboard": {
+            "title": "Presupuestos del mes",
+            "empty": "No tienes presupuestos para este mes.",
+            "create": "Crear un presupuesto",
+            "viewAll": "Ver presupuestos",
+            "spent": "Gastado",
+            "available": "Disponible",
+            "near": "{{count}} cerca del límite",
+            "exceeded": "{{count}} excedidos"
+        }
+    },
+    "savings": {
+        "title": "Metas de ahorro",
+        "subtitle": "Define un monto objetivo y registra cada aporte para seguir tu progreso.",
+        "addButton": "Agregar meta",
+        "count": "Metas: {{count}}",
+        "completedBadge": "{{count}} completadas",
+        "summary": {
+            "saved": "Ahorrado",
+            "target": "Objetivo",
+            "remaining": "Falta",
+            "completed": "Completadas"
+        },
+        "status": {
+            "active": "En progreso",
+            "completed": "Completada"
+        },
+        "ofAmount": "de {{amount}}",
+        "progressLabel": "Progreso de la meta {{name}}",
+        "remaining": "Faltan {{amount}}",
+        "reached": "Meta alcanzada",
+        "percentSaved": "{{percent}}% ahorrado",
+        "targetDate": "Fecha objetivo {{date}}",
+        "noTargetDate": "Sin fecha objetivo",
+        "contributions": "Aportes: {{count}}",
+        "dashboard": {
+            "viewAll": "Ver metas de ahorro",
+            "saved": "Ahorrado",
+            "remaining": "Falta",
+            "goals": "Metas",
+            "active": "{{count}} en progreso",
+            "completed": "{{count}} completadas",
+            "empty": "Aún no tienes metas de ahorro.",
+            "create": "Crear una meta de ahorro"
+        },
+        "add": {
+            "response": "Meta de ahorro agregada correctamente."
+        },
+        "update": {
+            "response": "Meta de ahorro actualizada correctamente."
+        },
+        "delete": {
+            "title": "Eliminar meta de ahorro",
+            "confirm": "¿Eliminar la meta '{{name}}' y todos sus aportes?",
+            "response": "Meta de ahorro eliminada correctamente."
+        },
+        "empty": {
+            "title": "Aún no tienes metas de ahorro",
+            "description": "Crea una meta, agrega aportes y observa cómo crece tu progreso.",
+            "action": "Crear meta"
+        },
+        "form": {
+            "addTitle": "Agregar meta de ahorro",
+            "updateTitle": "Actualizar meta de ahorro",
+            "name": "Nombre",
+            "nameRequired": "El nombre de la meta es requerido.",
+            "targetAmount": "Monto objetivo",
+            "targetAmountRequired": "El monto objetivo debe ser mayor que 0.",
+            "targetDate": "Fecha objetivo (opcional)",
+            "targetDateHint": "Úsala para ver cuánto tiempo tienes para alcanzar la meta.",
+            "targetDateInvalid": "La fecha objetivo no es válida.",
+            "mandatory": "Los campos con el símbolo (*) son obligatorios."
+        },
+        "detail": {
+            "title": "Meta de ahorro",
+            "button": "Aportes",
+            "history": "Aportes",
+            "add": "Agregar aporte",
+            "amount": "Monto",
+            "amountRequired": "El aporte debe ser mayor que 0.",
+            "date": "Fecha",
+            "dateRequired": "Selecciona una fecha válida.",
+            "note": "Nota (opcional)",
+            "notePlaceholder": "Por ejemplo: transferencia mensual",
+            "empty": "Aún no hay aportes registrados.",
+            "added": "Aporte agregado correctamente.",
+            "delete": {
+                "title": "Eliminar aporte",
+                "confirm": "¿Eliminar este aporte? El total ahorrado se actualizará.",
+                "response": "Aporte eliminado correctamente."
+            }
+        }
+    },
+    "subscriptions": {
+        "title": "Suscripciones",
+        "subtitle": "Controla tus cobros recurrentes y cuánto te cuestan al mes.",
+        "addButton": "Agregar suscripción",
+        "count": "Suscripciones: {{count}}",
+        "upcomingBadge": "{{count}} próximas",
+        "pausedBadge": "{{count}} pausadas",
+        "summary": {
+            "active": "Activas",
+            "monthly": "Mensual estimado",
+            "annual": "Anual estimado",
+            "overdue": "Vencidas"
+        },
+        "status": {
+            "paused": "Pausada",
+            "overdue": "Vencida",
+            "today": "Hoy",
+            "upcoming": "Próxima"
+        },
+        "frequency": {
+            "weekly": "Semanal",
+            "biweekly": "Quincenal",
+            "monthly": "Mensual",
+            "quarterly": "Trimestral",
+            "semiannual": "Semestral",
+            "yearly": "Anual"
+        },
+        "monthlyEquivalent": "{{amount}} / mes",
+        "annualEquivalent": "{{amount}} / año",
+        "nextCharge": "Próximo cobro",
+        "dueToday": "Hoy",
+        "dueTomorrow": "Mañana",
+        "dueIn": "En {{count}} días",
+        "daysOverdue": "Vencida hace {{count}} días",
+        "reminderDays": "Recordatorio {{count}} días antes",
+        "noReminder": "Sin recordatorio",
+        "add": {
+            "response": "Suscripción agregada correctamente."
+        },
+        "update": {
+            "response": "Suscripción actualizada correctamente."
+        },
+        "pause": {
+            "title": "Pausar suscripción",
+            "response": "Suscripción pausada correctamente."
+        },
+        "resume": {
+            "title": "Reanudar suscripción",
+            "response": "Suscripción reanudada correctamente."
+        },
+        "delete": {
+            "title": "Eliminar suscripción",
+            "confirm": "¿Eliminar la suscripción '{{name}}'?",
+            "response": "Suscripción eliminada correctamente."
+        },
+        "empty": {
+            "title": "Aún no hay suscripciones",
+            "description": "Agrega pagos recurrentes como internet, datos móviles o el gimnasio para ver tus próximos cobros.",
+            "action": "Agregar suscripción"
+        },
+        "dashboard": {
+            "viewAll": "Ver suscripciones",
+            "empty": "Aún no tienes suscripciones activas.",
+            "create": "Agregar una suscripción",
+            "active": "{{count}} activas",
+            "next": "Próximo cobro",
+            "overdue": "{{count}} vencidas",
+            "paused": "{{count}} pausadas"
+        },
+        "form": {
+            "addTitle": "Agregar suscripción",
+            "updateTitle": "Actualizar suscripción",
+            "name": "Nombre",
+            "nameRequired": "El nombre de la suscripción es requerido.",
+            "amount": "Monto por cobro",
+            "amountRequired": "El monto debe ser mayor que 0.",
+            "frequency": "Frecuencia",
+            "frequencyInvalid": "La frecuencia no es válida.",
+            "category": "Categoría",
+            "categoryRequired": "La categoría es requerida.",
+            "noCategories": "Sin categorías",
+            "noCategoriesHint": "Crea una categoría antes de agregar una suscripción.",
+            "nextChargeDate": "Próxima fecha de cobro",
+            "nextChargeDateRequired": "La próxima fecha de cobro es requerida.",
+            "nextChargeDateInvalid": "La próxima fecha de cobro no es válida.",
+            "reminderDays": "Días de recordatorio (opcional)",
+            "reminderDaysHint": "Días antes del cobro para avisarte. Déjalo vacío para desactivar el recordatorio.",
+            "reminderDaysInvalid": "Los días de recordatorio deben ser un número entero entre 0 y 365.",
+            "notes": "Notas (opcional)",
+            "notesPlaceholder": "Por ejemplo: plan familiar",
+            "active": "Suscripción activa",
+            "activeHint": "Las suscripciones pausadas no cuentan en las estimaciones ni envían recordatorios.",
+            "mandatory": "Los campos con el símbolo (*) son obligatorios."
+        }
+    },
     "category": {
         "title": "Categorias",
         "noItems": "No hay categorías para mostrar.",
@@ -209,6 +461,9 @@
         "dateRequired": "La fecha es requerida.",
         "dueDate": "Fecha de vencimiento",
         "dueDateBeforeDate": "La fecha de vencimiento no puede ser anterior a la fecha de la deuda.",
+        "reminderDays": "Días de recordatorio",
+        "reminderDaysHint": "Días antes del vencimiento para avisarte. Déjalo vacío para desactivar el recordatorio.",
+        "reminderDaysInvalid": "Los días de recordatorio deben ser un número entero entre 0 y 365.",
         "description": "Descripción",
         "mandatory": "Los campos con el simbolo (*) son obligatorios.",
         "typeLockedAfterPayment": "No se puede cambiar el tipo de deuda después de registrar un abono.",
@@ -250,6 +505,8 @@
             "paidAmount": "Monto abonado",
             "pendingAmount": "Saldo pendiente",
             "noDueDate": "Sin fecha de vencimiento",
+            "reminderOnDueDate": "El día del vencimiento",
+            "reminderDaysBefore": "{{days}} días antes",
             "progress": "{{percent}}% abonado",
             "payments": "Abonos",
             "noPayments": "Aún no hay abonos registrados.",
@@ -379,12 +636,35 @@
             "categories": "Categorías"
         }
     },
+    "notifications": {
+        "title": "Notificaciones",
+        "empty": "No tienes notificaciones.",
+        "error": "No se pudieron cargar las notificaciones.",
+        "markAllRead": "Marcar todo como leído",
+        "debt": {
+            "receivable": "{{person}} te debe {{amount}}",
+            "payable": "Debes {{amount}} a {{person}}",
+            "dueToday": "Vence hoy",
+            "dueTomorrow": "Vence mañana",
+            "dueIn": "Vence en {{count}} días",
+            "overdue": "Vencida hace {{count}} días"
+        },
+        "budget": {
+            "near": "{{category}} está al {{percent}}% de su presupuesto de {{amount}} ({{spent}} gastados)",
+            "exceeded": "{{category}} superó su presupuesto de {{amount}} ({{spent}} gastados)",
+            "meta": "{{period}} · {{percent}}% usado"
+        },
+        "subscription": {
+            "upcoming": "{{name}} tiene un cobro de {{amount}}"
+        }
+    },
     "profile": {
         "title": "Perfil",
         "menu": {
             "title": "Menu",
             "information": "Información",
             "security": "Seguridad",
+            "notifications": "Notificaciones",
             "data": "Datos"
         },
         "information": {
@@ -414,6 +694,20 @@
             "passwordDesc": "Cambia la contraseña de tu cuenta.",
             "twoStepDesc": "Gestiona la verificación en dos pasos de tu cuenta.",
             "disablePrompt": "Ingresa el código de 6 dígitos que enviamos a tu correo electrónico para confirmar la desactivación."
+        },
+        "notifications": {
+            "inApp": "Notificaciones en la app",
+            "inAppDesc": "Muestra avisos de deudas, presupuestos y suscripciones en la campana de notificaciones.",
+            "email": "Notificaciones por correo",
+            "emailDesc": "Envía avisos de deudas, presupuestos y suscripciones al correo de tu cuenta.",
+            "emailUnavailable": "El envío de correos no está configurado en este servidor.",
+            "defaultDays": "Días de recordatorio por defecto",
+            "defaultDaysDesc": "Se usan para prerrellenar el recordatorio al agregar una deuda.",
+            "locale": "Idioma de los correos",
+            "localeDesc": "Idioma usado en los correos de recordatorio.",
+            "timeZone": "Zona horaria",
+            "timeZoneDesc": "Los correos de recordatorio se envían durante el día en esta zona horaria.",
+            "invalidDays": "Los días de recordatorio por defecto deben ser un número entero entre 0 y 365."
         },
         "data": {
             "import": {
@@ -446,6 +740,7 @@
         "cancel": "Cancelar",
         "close": "Cerrar",
         "saving": "Guardando…",
+        "loading": "Cargando…",
         "no": "No",
         "yes": "Sí",
         "next": "Continuar",
@@ -482,6 +777,9 @@
             "accounts": "Cuentas",
             "categories": "Categorías",
             "debts": "Deudas",
+            "budgets": "Presupuestos",
+            "savings": "Ahorros",
+            "subscriptions": "Suscripciones",
             "profile": "Perfil",
             "logout": "Cerrar sesión",
             "settings": "Configuración",

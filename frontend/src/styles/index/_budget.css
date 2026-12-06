@@ -1,0 +1,223 @@
+.budgetDashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 30px;
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.budgetDashboard.is-loading {
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.budgetDashboard.is-loading p {
+    margin: 0;
+}
+
+.budgetDashboardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.budgetDashboardTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.budgetDashboardIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(0, 209, 178, 0.12);
+    color: var(--global-accent);
+}
+
+.budgetDashboardLink {
+    color: var(--global-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.budgetDashboardLink:hover {
+    text-decoration: underline;
+}
+
+.budgetDashboardStats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.budgetDashboardStats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.budgetDashboardLabel {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.budgetDashboardStats strong {
+    color: var(--global-text);
+    font-size: 1.1rem;
+}
+
+.budgetDashboardStats strong.is-negative {
+    color: #ef4444;
+}
+
+.budgetDashboardStats small {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+}
+
+.budgetDashboardBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.budgetDashboardBadge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.budgetDashboardBadge.near {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.14);
+}
+
+.budgetDashboardBadge.exceeded {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.budgetDashboardList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.budgetDashboardList li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.budgetDashboardItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+}
+
+.budgetDashboardCategory {
+    color: var(--global-text);
+    font-weight: 600;
+}
+
+.budgetDashboardStatus {
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.budgetDashboardStatus.ok {
+    color: #008f7d;
+}
+
+.budgetDashboardStatus.near {
+    color: #b45309;
+}
+
+.budgetDashboardStatus.exceeded {
+    color: #b91c1c;
+}
+
+.budgetDashboardProgress {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--global-hover);
+}
+
+.budgetDashboardProgressBar {
+    height: 100%;
+    border-radius: 999px;
+    background: #00a896;
+}
+
+.budgetDashboardProgressBar.near {
+    background: #f59e0b;
+}
+
+.budgetDashboardProgressBar.exceeded {
+    background: #ef4444;
+}
+
+.budgetDashboardAmount {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+}
+
+.budgetDashboardEmpty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.85rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.budgetDashboardEmpty p {
+    margin: 0;
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.budgetDashboardEmpty .btn-primary {
+    text-decoration: none;
+}
+
+@media screen and (max-width: 640px) {
+    .budgetDashboardStats {
+        grid-template-columns: 1fr;
+    }
+    .budgetDashboardEmpty {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -124,5 +124,19 @@ export interface UserConfig {
     twoStep: {
         active: boolean, 
         type: string
-    }
+    };
+    notifications?: {
+        // canales globales; los inApp/email antiguos viven en debtDueSoon
+        channels?: {
+            inApp: boolean;
+            email: boolean;
+        };
+        debtDueSoon?: {
+            inApp?: boolean;
+            email?: boolean;
+            defaultDaysBefore: number;
+        };
+    };
+    locale?: "en" | "es";
+    timeZone?: string;
 }

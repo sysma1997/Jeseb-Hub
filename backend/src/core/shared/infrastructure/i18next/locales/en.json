@@ -34,6 +34,8 @@
             "dateRequired": "The debt date is required.",
             "dueDateInvalid": "The due date is not valid.",
             "dueDateBeforeDate": "The due date cannot be earlier than the debt date.",
+            "reminderDaysInvalid": "The reminder days must be a whole number between 0 and 365.",
+            "reminderRequiresDueDate": "A reminder requires a due date.",
             "paidAmountInvalid": "The paid amount is not valid.",
             "amountBelowPaid": "The amount cannot be less than the amount already paid ({{paid}}).",
             "notFound": "Debt not found.",
@@ -193,6 +195,108 @@
             }
         }
     }, 
+    "budgets": {
+        "errors": {
+            "idRequired": "The id is required.",
+            "categoryRequired": "The category is required.",
+            "categoryNotFound": "The category '{{category}}' does not exist.",
+            "periodRequired": "The period is required.",
+            "periodInvalid": "The period must have the format YYYY-MM.",
+            "amountRequired": "The budget amount must be greater than 0.",
+            "amountInvalid": "The budget amount is not valid.",
+            "alertPercentInvalid": "The alert percentage must be a whole number between 1 and 100.",
+            "alreadyExists": "A budget for '{{category}}' in {{period}} already exists.",
+            "notFound": "Budget not found.",
+            "samePeriod": "The source and destination periods must be different.",
+            "noBudgetsToCopy": "There are no budgets in {{period}} to copy."
+        },
+        "success": {
+            "budgetAdded": "Budget added successfully.",
+            "budgetUpdated": "Budget updated successfully.",
+            "budgetDeleted": "Budget deleted successfully.",
+            "budgetsCopied": "Budgets copied: {{count}}."
+        }
+    }, 
+    "savings": {
+        "errors": {
+            "idRequired": "The id is required.",
+            "nameRequired": "The goal name is required.",
+            "targetAmountRequired": "The target amount must be greater than 0.",
+            "targetDateInvalid": "The target date is not valid.",
+            "notFound": "Savings goal not found.",
+            "goalRequired": "The savings goal is required.",
+            "contributionAmountRequired": "The contribution must be greater than 0.",
+            "contributionDateInvalid": "The contribution date is not valid.",
+            "contributionNotFound": "Contribution not found."
+        },
+        "success": {
+            "goalAdded": "Savings goal added successfully.",
+            "goalUpdated": "Savings goal updated successfully.",
+            "goalDeleted": "Savings goal deleted successfully.",
+            "contributionAdded": "Contribution added successfully.",
+            "contributionDeleted": "Contribution deleted successfully."
+        }
+    }, 
+    "subscriptions": {
+        "errors": {
+            "idRequired": "The id is required.",
+            "nameRequired": "The subscription name is required.",
+            "amountRequired": "The subscription amount must be greater than 0.",
+            "frequencyInvalid": "The frequency is not valid.",
+            "categoryRequired": "The category is required.",
+            "categoryNotFound": "The category '{{category}}' does not exist.",
+            "nextChargeDateRequired": "The next charge date is required.",
+            "nextChargeDateInvalid": "The next charge date is not valid.",
+            "reminderDaysInvalid": "The reminder days must be a whole number between 0 and 365.",
+            "notFound": "Subscription not found."
+        },
+        "success": {
+            "added": "Subscription added successfully.",
+            "updated": "Subscription updated successfully.",
+            "deleted": "Subscription deleted successfully."
+        }
+    },
+    "notifications": {
+        "errors": {
+            "idsRequired": "Select at least one notification.",
+            "inAppInvalid": "The in-app notification setting is not valid.",
+            "emailInvalid": "The email notification setting is not valid.",
+            "emailNotConfigured": "Email delivery is not configured on this server.",
+            "defaultDaysInvalid": "The default reminder days must be a whole number between 0 and 365.",
+            "localeInvalid": "The notification language is not valid.",
+            "timeZoneInvalid": "The time zone is not valid."
+        },
+        "success": {
+            "read": "Notifications marked as read.",
+            "allRead": "All notifications marked as read.",
+            "preferencesUpdated": "Notification preferences updated successfully."
+        },
+        "email": {
+            "subject": "Debt due soon",
+            "title": "Debt due soon",
+            "receivable": "{{person}} owes you {{amount}} and the due date is {{date}} ({{days}}).",
+            "payable": "You owe {{person}} {{amount}} and the due date is {{date}} ({{days}}).",
+            "daysToday": "today",
+            "daysTomorrow": "tomorrow",
+            "daysIn": "in {{count}} days",
+            "daysOverdue": "{{count}} days overdue",
+            "action": "View debts",
+            "footer": "You receive this email because you enabled debt reminders in Jeseb Hub.",
+            "manage": "Manage notification preferences",
+            "budgetTitle": "Budget alert",
+            "budgetNearSubject": "Budget close to its limit",
+            "budgetExceededSubject": "Budget exceeded",
+            "budgetNear": "{{category}} is at {{percent}}% of its {{amount}} budget for {{period}} ({{spent}} spent).",
+            "budgetExceeded": "{{category}} exceeded its {{amount}} budget for {{period}}: {{spent}} spent.",
+            "budgetAction": "View budgets",
+            "budgetFooter": "You receive this email because you enabled budget alerts in Jeseb Hub.",
+            "subscriptionSubject": "Upcoming recurring charge",
+            "subscriptionTitle": "Upcoming recurring charge",
+            "subscriptionBody": "{{name}} has a charge of {{amount}} scheduled for {{date}} ({{days}}).",
+            "subscriptionAction": "View subscriptions",
+            "subscriptionFooter": "You receive this email because you enabled recurring charge reminders in Jeseb Hub."
+        }
+    },
     "report": {
         "generate": {
             "dateInitRequired": "The start date for generating the report is required.", 

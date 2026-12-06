@@ -1,0 +1,369 @@
+:root {
+    --subscriptions-active: #00a896;
+    --subscriptions-warning: #f59e0b;
+    --subscriptions-danger: #ef4444;
+}
+
+.subscriptionsPage {
+    padding: 1rem;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.subscriptionsHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.subscriptionsTitle {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.subscriptionsSubtitle {
+    margin: 0.25rem 0 0;
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.subscriptionsPage .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.subscriptionsPage .btn-primary svg {
+    width: 18px;
+    height: 18px;
+}
+
+.subscriptionsSummary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.subscriptionsSummaryCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem;
+    border-radius: 12px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.subscriptionsSummaryLabel {
+    color: var(--global-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.subscriptionsSummaryValue {
+    color: var(--global-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.subscriptionsSummaryValue.is-danger {
+    color: var(--subscriptions-danger);
+}
+
+.subscriptionsSummaryCard small {
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+}
+
+.subscriptionsToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.subscriptionsCount {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.subscriptionsCountBadge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--subscriptions-active);
+    background: rgba(0, 168, 150, 0.12);
+}
+
+.subscriptionsCountBadge.paused {
+    color: var(--global-text-muted);
+    background: var(--global-hover);
+}
+
+.subscriptionsLoading {
+    padding: 2rem;
+    text-align: center;
+    color: var(--global-text-muted);
+}
+
+.subscriptionsEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 3rem 1.5rem;
+    border-radius: 14px;
+    border: 1px dashed var(--global-border);
+    background: var(--global-bg);
+    color: var(--global-text-muted);
+    text-align: center;
+}
+
+.subscriptionsEmpty svg {
+    color: var(--global-accent);
+}
+
+.subscriptionsEmpty h3 {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1.1rem;
+}
+
+.subscriptionsEmpty p {
+    margin: 0;
+    max-width: 420px;
+    font-size: 0.9rem;
+}
+
+.subscriptionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.subscriptionsCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem;
+    border-radius: 14px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.subscriptionsCard.is-paused {
+    opacity: 0.78;
+}
+
+.subscriptionsCardHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.subscriptionsCardTitleGroup {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.subscriptionsCardTitle {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.subscriptionsStatus {
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.subscriptionsStatus.upcoming {
+    color: #0f766e;
+    background: rgba(0, 168, 150, 0.12);
+}
+
+.subscriptionsStatus.today,
+.subscriptionsStatus.overdue {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.16);
+}
+
+.subscriptionsStatus.overdue {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.subscriptionsStatus.paused {
+    color: var(--global-text-muted);
+    background: var(--global-hover);
+}
+
+.subscriptionsCardActions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.subscriptionsIconButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--global-text-muted);
+    cursor: pointer;
+}
+
+.subscriptionsIconButton:hover {
+    color: var(--global-text);
+    background: var(--global-hover);
+}
+
+.subscriptionsIconButton.danger:hover {
+    color: var(--subscriptions-danger);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.subscriptionsCategory {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--global-hover);
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.subscriptionsCardAmounts {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.subscriptionsCardAmount {
+    color: var(--global-text);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.subscriptionsCardFrequency {
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.subscriptionsCardMeta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    color: var(--global-text);
+    font-size: 0.8rem;
+}
+
+.subscriptionsCardMeta.muted {
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+}
+
+.subscriptionsNotes {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.subscriptionsNext {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.subscriptionsNext > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.subscriptionsNextLabel {
+    color: var(--global-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.subscriptionsNext strong {
+    color: var(--global-text);
+    font-size: 0.9rem;
+}
+
+.subscriptionsNextDays {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.subscriptionsNextDays.upcoming {
+    color: #0f766e;
+}
+
+.subscriptionsNextDays.today,
+.subscriptionsNextDays.overdue {
+    color: #b45309;
+}
+
+.subscriptionsNextDays.overdue {
+    color: #b91c1c;
+}
+
+.subscriptionsNextDays.paused {
+    color: var(--global-text-muted);
+}
+
+@media screen and (max-width: 768px) {
+    .subscriptionsSummary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .subscriptionsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .subscriptionsSummary {
+        grid-template-columns: 1fr;
+    }
+}

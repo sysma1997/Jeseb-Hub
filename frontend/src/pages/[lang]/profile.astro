@@ -41,6 +41,10 @@ const t = createTranslations(locale);
                                 <Icon name="solar:shield-keyhole-bold" width={20} height={20} />
                                 <label>{t("profile.menu.security")}</label>
                             </a></li>
+                            <li><a id="aMenuNotifications" class="menu-item">
+                                <Icon name="solar:bell-bold" width={20} height={20} />
+                                <label>{t("profile.menu.notifications")}</label>
+                            </a></li>
                             <li><a id="aMenuData" class="menu-item">
                                 <Icon name="solar:database-bold-duotone" width={20} height={20} />
                                 <label>{t("profile.menu.data")}</label>
@@ -143,6 +147,74 @@ const t = createTranslations(locale);
                                     <span class="settingDesc">{t("profile.security.twoStepDesc")}</span>
                                 </div>
                                 <button id="btnSUpdateTwoStep" class="btn-primary">{t("shared.manage")}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dNotifications" class="card" style="display: none">
+                        <div class="card-content">
+                            <div class="settingRow">
+                                <div class="settingIcon">
+                                    <Icon name="solar:bell-bold" width={22} height={22} />
+                                </div>
+                                <div class="settingInfo">
+                                    <span class="settingTitle">{t("profile.notifications.inApp")}</span>
+                                    <span class="settingDesc">{t("profile.notifications.inAppDesc")}</span>
+                                </div>
+                                <label class="notificationSwitch">
+                                    <input id="iNInApp" type="checkbox" />
+                                    <span class="notificationSwitchTrack"></span>
+                                </label>
+                            </div>
+                            <div class="settingRow">
+                                <div class="settingIcon">
+                                    <Icon name="solar:letter-bold" width={22} height={22} />
+                                </div>
+                                <div class="settingInfo">
+                                    <span class="settingTitle">{t("profile.notifications.email")}</span>
+                                    <span id="sNEmailDesc" class="settingDesc">{t("profile.notifications.emailDesc")}</span>
+                                </div>
+                                <label class="notificationSwitch">
+                                    <input id="iNEmail" type="checkbox" />
+                                    <span class="notificationSwitchTrack"></span>
+                                </label>
+                            </div>
+                            <div class="settingRow">
+                                <div class="settingIcon">
+                                    <Icon name="solar:calendar-mark-bold" width={22} height={22} />
+                                </div>
+                                <div class="settingInfo">
+                                    <span class="settingTitle">{t("profile.notifications.defaultDays")}</span>
+                                    <span class="settingDesc">{t("profile.notifications.defaultDaysDesc")}</span>
+                                </div>
+                                <input id="iNDefaultDays" class="input notificationInput" type="number"
+                                    min="0" max="365" step="1" inputMode="numeric" />
+                            </div>
+                            <div class="settingRow">
+                                <div class="settingIcon">
+                                    <Icon name="solar:global-bold" width={22} height={22} />
+                                </div>
+                                <div class="settingInfo">
+                                    <span class="settingTitle">{t("profile.notifications.locale")}</span>
+                                    <span class="settingDesc">{t("profile.notifications.localeDesc")}</span>
+                                </div>
+                                <select id="sNLocale" class="input notificationInput">
+                                    <option value="en">{t("locales.en")}</option>
+                                    <option value="es">{t("locales.es")}</option>
+                                </select>
+                            </div>
+                            <div class="settingRow">
+                                <div class="settingIcon">
+                                    <Icon name="solar:clock-circle-bold" width={22} height={22} />
+                                </div>
+                                <div class="settingInfo">
+                                    <span class="settingTitle">{t("profile.notifications.timeZone")}</span>
+                                    <span class="settingDesc">{t("profile.notifications.timeZoneDesc")}</span>
+                                </div>
+                                <input id="iNTimeZone" class="input notificationInput" type="text" />
+                            </div>
+                            <div class="notificationActions">
+                                <button id="btnNSave" class="btn-primary">{t("shared.update")}</button>
                             </div>
                         </div>
                     </div>

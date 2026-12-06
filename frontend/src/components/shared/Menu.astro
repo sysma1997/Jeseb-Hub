@@ -14,24 +14,62 @@ const t = createTranslations(locale);
     <div class="menu-content">
         <div class="menu-desktop">
             <div class="menu-item">
-                <Dropdown id="theme" icon="material-symbols:sunny-snowing-rounded" label={t("theme.title")} items={[
-                    { label: t("theme.light"), icon: "solar:sun-2-bold", value: "light" }, 
-                    { label: t("theme.dark"), icon: "solar:moon-bold", value: "dark" }, 
-                ]} />
+                <Dropdown
+                    id="theme"
+                    icon="material-symbols:sunny-snowing-rounded"
+                    label={t("theme.title")}
+                    items={[
+                        {
+                            label: t("theme.light"),
+                            icon: "solar:sun-2-bold",
+                            value: "light",
+                        },
+                        {
+                            label: t("theme.dark"),
+                            icon: "solar:moon-bold",
+                            value: "dark",
+                        },
+                    ]}
+                />
             </div>
             <div class="menu-item">
-                <Dropdown id="locale" icon="material-symbols:language" label={t("locales.title")} items={[
-                    { label: t("locales.en"), value: "en" }, 
-                    { label: t("locales.es"), value: "es" }
-                ]} value={locale} />
+                <Dropdown
+                    id="locale"
+                    icon="material-symbols:language"
+                    label={t("locales.title")}
+                    items={[
+                        { label: t("locales.en"), value: "en" },
+                        { label: t("locales.es"), value: "es" },
+                    ]}
+                    value={locale}
+                />
             </div>
 
             <div class="separator"></div>
 
+            <div class="menu-item notification-menu" data-notification>
+                <button class="menu-trigger notification-trigger" type="button" data-notification-btn
+                    aria-haspopup="menu" aria-expanded="false" aria-label={t("notifications.title")}>
+                    <span class="notification-icon">
+                        <Icon name="solar:bell-bold" width={20} height={20} />
+                        <span class="notification-badge" data-notification-badge hidden />
+                    </span>
+                </button>
+                <div class="menu-dropdown notification-dropdown" data-notification-dropdown role="menu">
+                    <div class="notification-header">
+                        <span class="notification-header-title">{t("notifications.title")}</span>
+                        <button type="button" class="notification-read-all" data-notification-read-all>
+                            {t("notifications.markAllRead")}
+                        </button>
+                    </div>
+                    <div class="notification-list" data-notification-list />
+                </div>
+            </div>
+
             <div class="menu-item">
                 <button class="menu-trigger" id="userMenuBtn">
                     <div id="userAvatar" class="menu-user-avatar">
-                        <Icon name="material-symbols:person-rounded" width={18} />
+                        <Icon name="material-symbols:person-rounded" width={18}/>
                     </div>
                     <span id="userNameDisplay" class="menu-user-name"></span>
                 </button>
@@ -49,7 +87,8 @@ const t = createTranslations(locale);
         </div>
 
         <div class="menu-mobile">
-            <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label={t("shared.menu.openModules")}>
+            <button id="mobileNavToggle" class="mobile-nav-toggle" type="button"
+                aria-controls="sidebar" aria-expanded="false" aria-label={t("shared.menu.openModules")}>
                 <Icon name="material-symbols:menu-rounded" width={24} height={24} />
             </button>
             <a class="sidebar-logo-icon" href={`/${locale}`}>
@@ -62,6 +101,28 @@ const t = createTranslations(locale);
                 <button id="mobileLocaleBtn" class="menu-mobile-btn">
                     <Icon name="material-symbols:language" width={20} />
                 </button>
+
+                <div class="menu-item notification-menu" data-notification>
+                    <button class="menu-mobile-btn notification-trigger" type="button" data-notification-btn
+                        aria-haspopup="menu" aria-expanded="false" aria-label={t("notifications.title")}>
+                        <span class="notification-icon">
+                            <Icon name="solar:bell-bold" width={20} height={20} />
+                            <span class="notification-badge" data-notification-badge hidden />
+                        </span>
+                    </button>
+                    <div class="menu-dropdown notification-dropdown" data-notification-dropdown role="menu">
+                        <div class="notification-header">
+                            <span class="notification-header-title">
+                                {t("notifications.title")}
+                            </span>
+                            <button type="button" class="notification-read-all" data-notification-read-all>
+                                {t("notifications.markAllRead")}
+                            </button>
+                        </div>
+                        <div class="notification-list" data-notification-list />
+                    </div>
+                </div>
+
                 <div class="menu-item">
                     <button class="menu-trigger" style="padding: 0.5rem;">
                         <div id="mobileUserAvatar" class="menu-user-avatar" style="width: 32px; height: 32px;">
@@ -93,6 +154,10 @@ const t = createTranslations(locale);
     import { Notify } from "../../core/shared/domain/Subject";
     import { Session } from "../../core/shared/infrastructure/Session";
     import { SessionRefresher } from "../../core/shared/infrastructure/SessionRefresher";
+    import { FormatNumber } from "../../core/shared/domain/FormatNumber";
+    import type { BudgetAlertData, DebtDueSoonData, NotificationDto, SubscriptionDueSoonData } from "../../core/notification/domain/Notification";
+    import type { NotificationRepository } from "../../core/notification/domain/NotificationRepository";
+    import { NotificationApiRepository } from "../../core/notification/infrastructure/NotificationApiRepository";
 
     const mobileNavToggle = document.getElementById("mobileNavToggle") as HTMLButtonElement | null;
     const mobileSidebar = document.getElementById("sidebar") as HTMLElement | null;
@@ -119,18 +184,19 @@ const t = createTranslations(locale);
     };
 
     mobileNavToggle?.addEventListener("click", () => {
-        if (mobileSidebar?.classList.contains("mobile-open")) closeMobileNavigation();
+        if (mobileSidebar?.classList.contains("mobile-open"))
+            closeMobileNavigation();
         else openMobileNavigation();
     });
     sidebarDrawerBackdrop?.addEventListener("click", () => closeMobileNavigation(true));
     sidebarMobileClose?.addEventListener("click", () => closeMobileNavigation(true));
-    mobileSidebar?.querySelectorAll<HTMLAnchorElement>(".sidebar-nav-item").forEach((link) => {
+    mobileSidebar?.querySelectorAll<HTMLAnchorElement>(".sidebar-nav-item")
+      .forEach((link) => {
         link.addEventListener("click", () => closeMobileNavigation());
-    });
+      });
     window.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && mobileSidebar?.classList.contains("mobile-open")) {
+        if (event.key === "Escape" && mobileSidebar?.classList.contains("mobile-open"))
             closeMobileNavigation(true);
-        }
     });
     window.addEventListener("resize", () => {
         if (window.innerWidth > 768) closeMobileNavigation();
@@ -144,7 +210,7 @@ const t = createTranslations(locale);
         const desktopLogout = document.getElementById("desktopLogout");
         const userNameDisplay = document.getElementById("userNameDisplay");
         const userAvatar = document.getElementById("userAvatar");
-        
+
         // Elementos móvil
         const mobileThemeBtn = document.getElementById("mobileThemeBtn");
         const mobileLocaleBtn = document.getElementById("mobileLocaleBtn");
@@ -156,13 +222,11 @@ const t = createTranslations(locale);
             localStorage.setItem("theme", theme);
             document.documentElement.setAttribute("data-theme", theme);
             document.cookie = `theme=${theme};path=/;max-age=31536000;SameSite=Lax`;
-            
+
             const icon = document.getElementById("icon") as HTMLImageElement;
-            if (icon) {
-                icon.src = theme === "dark" ? "/favicon/icon-dark.svg" : "/favicon/icon.svg";
-            }
+            if (icon) icon.src = theme === "dark" ? "/favicon/icon-dark.svg" : "/favicon/icon.svg";
         }
-        
+
         // Ciclar tema (para móvil)
         function cycleTheme() {
             const current = localStorage.getItem("theme") || "light";
@@ -178,11 +242,11 @@ const t = createTranslations(locale);
             split[1] = split[1].replace(currentLocale, newLang);
             window.location.href = split.join("/");
         }
-        
+
         // Tema inicial
         const currentTheme = localStorage.getItem("theme") || "light";
         setTheme(currentTheme);
-        
+
         // Eventos móvil
         if (mobileThemeBtn) mobileThemeBtn.onclick = cycleTheme;
         if (mobileLocaleBtn) mobileLocaleBtn.onclick = cycleLanguage;
@@ -192,7 +256,7 @@ const t = createTranslations(locale);
 
         themeDropdown?.addEventListener("dropdown-select", (event: Event) => {
             const theme = (event as CustomEvent).detail.value;
-            
+
             window.localStorage.setItem("theme", theme);
             document.documentElement.setAttribute("data-theme", theme);
             document.cookie = `theme=${theme};path=/;max-age=31536000;SameSite=Lax`;
@@ -206,7 +270,7 @@ const t = createTranslations(locale);
             pathname = pathname.replace(currentLocale, locale);
             window.location.href = pathname;
         });
-        
+
         // Cargar usuario
         try {
             const user: User | undefined = await userRepository.get();
@@ -214,12 +278,12 @@ const t = createTranslations(locale);
                 window.location.href = `/${currentLocale}/login`;
                 return;
             }
-            
+
             // Mostrar nombre desktop
             if (userNameDisplay) {
                 userNameDisplay.textContent = user.name;
             }
-            
+
             // Mostrar avatar desktop
             if (user.profile && userAvatar) {
                 const img = document.createElement("img");
@@ -231,7 +295,7 @@ const t = createTranslations(locale);
                 userAvatar.innerHTML = "";
                 userAvatar.appendChild(img);
             }
-            
+
             // Mostrar avatar móvil
             if (user.profile && mobileUserAvatar) {
                 const img = document.createElement("img");
@@ -243,7 +307,7 @@ const t = createTranslations(locale);
                 mobileUserAvatar.innerHTML = "";
                 mobileUserAvatar.appendChild(img);
             }
-            
+
             // Logout: se revoca la sesion en el backend y solo entonces se borra del navegador
             const handleLogout = async () => {
                 try {
@@ -256,13 +320,235 @@ const t = createTranslations(locale);
                     window.location.href = `/${currentLocale}/login`;
                 }
             };
-            
+
             if (desktopLogout) desktopLogout.onclick = handleLogout;
             if (mobileLogout) mobileLogout.onclick = handleLogout;
-            
         } catch (error) {
             console.error("Error loading user:", error);
             window.location.href = `/${currentLocale}/login`;
         }
     })();
+
+    // La campana reutiliza el mismo bloque en escritorio y móvil; cada raíz
+    // tiene sus propios nodos y comparte este estado.
+    const notificationRepository: NotificationRepository =
+        new NotificationApiRepository();
+    const notificationRoots = Array.from(document.querySelectorAll<HTMLElement>("[data-notification]"));
+
+    let notificationItems: NotificationDto[] = [];
+    let notificationUnread: number = 0;
+    let notificationError: boolean = false;
+
+    const dueDays = (dueDate: string): number => {
+        const due = new Date(dueDate);
+        const now = new Date();
+
+        const dueUtc = Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate());
+        const nowUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+
+        return Math.round((dueUtc - nowUtc) / 86400000);
+    };
+    const dueLabel = (dueDate: string): string => {
+        const days: number = dueDays(dueDate);
+
+        if (days < 0)
+            return t("notifications.debt.overdue", { count: Math.abs(days) });
+        if (days === 0) return t("notifications.debt.dueToday");
+        if (days === 1) return t("notifications.debt.dueTomorrow");
+
+        return t("notifications.debt.dueIn", { count: days });
+    };
+    const buildNotificationItem = (notification: NotificationDto, 
+        href: string, title: string, meta: string): HTMLAnchorElement => {
+        const item: HTMLAnchorElement = document.createElement("a");
+
+        item.className = `notification-item${notification.read ? "" : " is-unread"}`;
+        item.href = href;
+        item.setAttribute("role", "menuitem");
+
+        const titleElement: HTMLSpanElement = document.createElement("span");
+        titleElement.className = "notification-item-title";
+        titleElement.textContent = title;
+
+        const metaElement: HTMLSpanElement = document.createElement("span");
+        metaElement.className = "notification-item-meta";
+        metaElement.textContent = meta;
+
+        item.append(titleElement, metaElement);
+        item.addEventListener("click", async (event: MouseEvent) => {
+            if (notification.read) return;
+
+            // se guarda el estado de lectura antes de navegar; si falla, la
+            // navegación continúa para no bloquear al usuario
+            event.preventDefault();
+            try {
+                await notificationRepository.markRead([notification.id]);
+            } catch (error) {
+                console.error(error);
+            }
+            window.location.href = item.href;
+        });
+
+        return item;
+    };
+    const buildDebtNotification = (notification: NotificationDto): HTMLElement => {
+        const data = notification.data as DebtDueSoonData;
+        const amount: string = FormatNumber(Number(data.amount));
+        const date: string = new Intl.DateTimeFormat(getLocale(), {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            timeZone: "UTC",
+        }).format(new Date(data.dueDate));
+        const title: string = data.type ?
+          t("notifications.debt.receivable", { person: data.person, amount }) :
+          t("notifications.debt.payable", { person: data.person, amount });
+
+        return buildNotificationItem(notification, 
+            `/${getLocale()}/debts`, title, `${date} · ${dueLabel(data.dueDate)}`);
+    };
+    const buildBudgetNotification = (notification: NotificationDto): HTMLElement => {
+        const data = notification.data as BudgetAlertData;
+        const amount: string = FormatNumber(Number(data.amount));
+        const spent: string = FormatNumber(Number(data.spent));
+        const title: string = (data.status === "exceeded") ?
+            t("notifications.budget.exceeded", { category: data.category, amount, spent }) :
+            t("notifications.budget.near", { 
+                category: data.category, amount, spent, percent: data.percent 
+            });
+        const meta: string = t("notifications.budget.meta", {
+            period: data.period, percent: data.percent
+        });
+
+        return buildNotificationItem(notification, 
+            `/${getLocale()}/budgets?period=${encodeURIComponent(data.period)}`, 
+            title, meta);
+    };
+    const buildSubscriptionNotification = (notification: NotificationDto): HTMLElement => {
+        const data = notification.data as SubscriptionDueSoonData;
+        const amount: string = FormatNumber(Number(data.amount));
+        const date: string = new Intl.DateTimeFormat(getLocale(), {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            timeZone: "UTC",
+        }).format(new Date(data.nextChargeDate));
+        const title: string = t("notifications.subscription.upcoming", {
+            name: data.name,
+            amount,
+        });
+
+        return buildNotificationItem(notification,
+            `/${getLocale()}/subscriptions`, title, `${date} · ${dueLabel(data.nextChargeDate)}`);
+    };
+    const buildNotification = (notification: NotificationDto): HTMLElement => {
+        if (notification.kind.startsWith("budget."))
+            return buildBudgetNotification(notification);
+        if (notification.kind === "subscription.dueSoon")
+            return buildSubscriptionNotification(notification);
+
+        return buildDebtNotification(notification);
+    };
+    const closeNotifications = () => {
+        notificationRoots.forEach((root) => {
+            root.classList.remove("is-open");
+            root.querySelector("[data-notification-btn]")?.setAttribute(
+                "aria-expanded",
+                "false",
+            );
+        });
+    };
+    const renderNotifications = () => {
+        notificationRoots.forEach((root) => {
+            const list = root.querySelector<HTMLElement>(
+                "[data-notification-list]",
+            );
+            const badge = root.querySelector<HTMLElement>(
+                "[data-notification-badge]",
+            );
+            if (!list) return;
+
+            list.replaceChildren();
+            if (notificationError) {
+                const error: HTMLParagraphElement = document.createElement("p");
+                error.className = "notification-empty";
+                error.textContent = t("notifications.error");
+                list.appendChild(error);
+            } else if (notificationItems.length === 0) {
+                const empty: HTMLParagraphElement = document.createElement("p");
+                empty.className = "notification-empty";
+                empty.textContent = t("notifications.empty");
+                list.appendChild(empty);
+            } else
+                notificationItems.forEach((notification) =>
+                    list.appendChild(buildNotification(notification)),
+                );
+
+            if (!badge) return;
+            badge.hidden = notificationUnread <= 0;
+            badge.textContent =
+                notificationUnread > 9 ? "9+" : String(notificationUnread);
+        });
+    };
+    const loadNotifications = async () => {
+        try {
+            const data = await notificationRepository.getList(10, 1);
+            notificationItems = data.list;
+            notificationUnread = data.unread;
+            notificationError = false;
+        } catch (error) {
+            // una sesión vencida la resuelve el propio Api; aquí solo se evita
+            // romper la campana del menú
+            notificationError = true;
+            console.error(error);
+        }
+        renderNotifications();
+    };
+
+    notificationRoots.forEach((root) => {
+        const button = root.querySelector<HTMLElement>("[data-notification-btn]");
+        const readAll = root.querySelector<HTMLElement>("[data-notification-read-all]");
+
+        button?.addEventListener("click", (event: MouseEvent) => {
+            event.stopPropagation();
+            const isOpen: boolean = root.classList.contains("is-open");
+            closeNotifications();
+
+            if (!isOpen) {
+                root.classList.add("is-open");
+                button.setAttribute("aria-expanded", "true");
+                void loadNotifications();
+            }
+        });
+        readAll?.addEventListener("click", async (event: MouseEvent) => {
+            event.stopPropagation();
+            try {
+                await notificationRepository.markAllRead();
+                notificationItems = notificationItems.map((notification) => ({
+                    ...notification,
+                    read: true,
+                }));
+                notificationUnread = 0;
+                renderNotifications();
+            } catch (error) {
+                console.error(error);
+            }
+        });
+    });
+
+    document.addEventListener("click", (event: MouseEvent) => {
+        const target = event.target;
+        if (!(target instanceof Node)) return;
+        if (notificationRoots.some((root) => root.contains(target))) return;
+
+        closeNotifications();
+    });
+    document.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "Escape") closeNotifications();
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) void loadNotifications();
+    });
+    window.setInterval(() => void loadNotifications(), 60000);
+    void loadNotifications();
 </script>

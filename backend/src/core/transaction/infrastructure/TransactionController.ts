@@ -8,6 +8,8 @@ import type { TransactionFilter } from "../domain/TransactionFilter";
 import { TransactionRepository } from "../domain/TransactionRepository";
 import { TransactionService } from "../application/TransactionService";
 import { TransferService } from "../application/TransferService";
+import { Budget } from "../../budget/domain/Budget";
+import { NotificationService } from "../../notification/application/NotificationService";
 import { UserAuthenticate } from "../../user/infrastructure/UserAuthenticate";
 import { TranslatorRepository } from "../../shared/domain/TranslatorRepository";
 import { Money } from "../../shared/domain/Money";
@@ -19,16 +21,34 @@ export class TransactionController extends ControllerBase {
     private readonly service: TransactionService;
     private readonly transferService: TransferService;
     private readonly translator: TranslatorRepository;
+    private readonly notifications: NotificationService;
 
     constructor(repository: TransactionRepository, 
         service: TransactionService, 
         transferService: TransferService, 
-        translator: TranslatorRepository) {
+        translator: TranslatorRepository,
+        notifications: NotificationService) {
         super();
         this.repository = repository;
         this.service = service;
         this.transferService = transferService;
         this.translator = translator;
+        this.notifications = notifications;
+    }
+
+    // Las notificaciones son best-effort: un fallo al evaluarlas no debe hacer
+    // que la transaccion ya guardada responda como error.
+    private async evaluateBudgets(idUser: string, dates: Date[]): Promise<void> {
+        const periods = Array.from(new Set(dates
+            .filter(date => date instanceof Date && !Number.isNaN(date.getTime()))
+            .map(date => Budget.CurrentPeriod(date))));
+        if (periods.length === 0) return;
+
+        try {
+            await this.notifications.createBudgetAlerts(idUser, periods);
+        } catch (err: any) {
+            console.warn(`Could not evaluate budgets: ${err?.message ?? "unknown error"}.`);
+        }
     }
 
     setup() {
@@ -107,6 +127,7 @@ export class TransactionController extends ControllerBase {
                     id, idUser, 
                     category, description);
                 await this.service.add(transaction);
+                await this.evaluateBudgets(idUser, [transaction.date]);
 
                 res.status(201).send(this.translator.translate("transactions.success.transactionAdded"));
             } catch (err: any) {
@@ -146,7 +167,18 @@ export class TransactionController extends ControllerBase {
                     value, 
                     id, idUser, 
                     category, description);
+
+                // el periodo anterior tambien debe reevaluarse al mover el gasto
+                let previous: Date | undefined;
+                try {
+                    previous = (await this.repository.get(idUser, id)).date;
+                } catch {
+                    previous = undefined;
+                }
+
                 await this.service.update(transaction);
+                await this.evaluateBudgets(idUser, 
+                    previous ? [previous, transaction.date] : [transaction.date]);
 
                 res.status(201).send(this.translator.translate("transactions.success.transactionUpdated"));
             } catch (err: any) {
@@ -158,7 +190,15 @@ export class TransactionController extends ControllerBase {
                 const idUser: string = req.user!.id;
                 const id: string = this.getQueryString(req.params.id!);
 
+                let previous: Date | undefined;
+                try {
+                    previous = (await this.repository.get(idUser, id)).date;
+                } catch {
+                    previous = undefined;
+                }
+
                 await this.service.delete(idUser, id);
+                if (previous) await this.evaluateBudgets(idUser, [previous]);
                 res.send(this.translator.translate("transactions.success.transactionDeleted"));
             } catch (err: any) {
                 if (err instanceof Error) res.status(400).send(err.message);
@@ -325,6 +365,7 @@ export class TransactionController extends ControllerBase {
                 }
 
                 await this.service.addRange(idUser, transactions);
+                await this.evaluateBudgets(idUser, transactions.map(t => t.date));
                 res.status(201).send(this.translator.translate("transactions.success.transactionsAdded"));
             } catch (err: any) {
                 if (err instanceof Error) res.status(400).send(err.message);

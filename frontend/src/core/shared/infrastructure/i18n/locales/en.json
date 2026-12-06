@@ -169,6 +169,258 @@
         },
         "balance": "Balance"
     },
+    "budget": {
+        "title": "Budgets",
+        "subtitle": "Set a monthly spending limit for each category and see how much you have left.",
+        "addButton": "Add budget",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "copyPrevious": "Copy previous month",
+        "copyTitle": "Copy previous month",
+        "copyConfirm": "Copy the budgets from {{from}} to {{to}}? Existing categories in {{to}} will be kept.",
+        "copyResponse": "Budgets copied: {{count}}.",
+        "summary": {
+            "budgeted": "Budgeted",
+            "spent": "Spent",
+            "remaining": "Available",
+            "over": "Over budget",
+            "unbudgeted": "Without budget",
+            "count": "Budgets: {{count}}",
+            "nearCount": "{{count}} near",
+            "exceededCount": "{{count}} exceeded"
+        },
+        "status": {
+            "ok": "On track",
+            "near": "Near the limit",
+            "exceeded": "Exceeded"
+        },
+        "ofAmount": "of {{amount}}",
+        "progressLabel": "Budget progress for {{category}}",
+        "remaining": "{{amount}} left",
+        "overBy": "{{amount}} over",
+        "alertAt": "Alert at {{percent}}%",
+        "transactions": "Transactions: {{count}}",
+        "percentUsed": "{{percent}}% used",
+        "add": {
+            "response": "Budget added successfully."
+        },
+        "update": {
+            "response": "Budget updated successfully."
+        },
+        "delete": {
+            "title": "Delete budget",
+            "confirm": "Delete the budget for '{{category}}' in {{period}}?",
+            "response": "Budget deleted successfully."
+        },
+        "empty": {
+            "title": "No budgets for this month",
+            "description": "Create a monthly limit for a category to compare it with your expenses.",
+            "action": "Create budget"
+        },
+        "form": {
+            "addTitle": "Add budget",
+            "updateTitle": "Update budget",
+            "category": "Category",
+            "categoryRequired": "Select a category.",
+            "period": "Month",
+            "periodRequired": "Select a valid month.",
+            "amount": "Limit amount",
+            "amountRequired": "The limit must be greater than 0.",
+            "alertPercent": "Alert percentage",
+            "alertPercentHint": "The budget is highlighted when spending reaches this percentage of the limit.",
+            "alertPercentInvalid": "The alert percentage must be a whole number between 1 and 100.",
+            "noCategories": "No categories available",
+            "noCategoriesHint": "Create a category first to assign a budget.",
+            "mandatory": "Fields marked with the symbol (*) are mandatory."
+        },
+        "dashboard": {
+            "title": "Monthly budgets",
+            "empty": "You have no budgets for this month.",
+            "create": "Create a budget",
+            "viewAll": "View budgets",
+            "spent": "Spent",
+            "available": "Available",
+            "near": "{{count}} near the limit",
+            "exceeded": "{{count}} exceeded"
+        }
+    },
+    "savings": {
+        "title": "Savings goals",
+        "subtitle": "Set a target amount and track every contribution toward it.",
+        "addButton": "Add goal",
+        "count": "Goals: {{count}}",
+        "completedBadge": "{{count}} completed",
+        "summary": {
+            "saved": "Saved",
+            "target": "Target",
+            "remaining": "Still needed",
+            "completed": "Completed"
+        },
+        "status": {
+            "active": "In progress",
+            "completed": "Completed"
+        },
+        "ofAmount": "of {{amount}}",
+        "progressLabel": "Savings progress for {{name}}",
+        "remaining": "{{amount}} to go",
+        "reached": "Goal reached",
+        "percentSaved": "{{percent}}% saved",
+        "targetDate": "Target {{date}}",
+        "noTargetDate": "No target date",
+        "contributions": "Contributions: {{count}}",
+        "dashboard": {
+            "viewAll": "View savings goals",
+            "saved": "Saved",
+            "remaining": "Still needed",
+            "goals": "Goals",
+            "active": "{{count}} in progress",
+            "completed": "{{count}} completed",
+            "empty": "You have no savings goals yet.",
+            "create": "Create a savings goal"
+        },
+        "add": {
+            "response": "Savings goal added successfully."
+        },
+        "update": {
+            "response": "Savings goal updated successfully."
+        },
+        "delete": {
+            "title": "Delete savings goal",
+            "confirm": "Delete the savings goal '{{name}}' and all its contributions?",
+            "response": "Savings goal deleted successfully."
+        },
+        "empty": {
+            "title": "No savings goals yet",
+            "description": "Create a goal, add contributions and watch your progress grow.",
+            "action": "Create goal"
+        },
+        "form": {
+            "addTitle": "Add savings goal",
+            "updateTitle": "Update savings goal",
+            "name": "Name",
+            "nameRequired": "The goal name is required.",
+            "targetAmount": "Target amount",
+            "targetAmountRequired": "The target amount must be greater than 0.",
+            "targetDate": "Target date (optional)",
+            "targetDateHint": "Use it to see how much time you have to reach the goal.",
+            "targetDateInvalid": "The target date is not valid.",
+            "mandatory": "Fields marked with the symbol (*) are mandatory."
+        },
+        "detail": {
+            "title": "Savings goal",
+            "button": "Contributions",
+            "history": "Contributions",
+            "add": "Add contribution",
+            "amount": "Amount",
+            "amountRequired": "The contribution must be greater than 0.",
+            "date": "Date",
+            "dateRequired": "Select a valid date.",
+            "note": "Note (optional)",
+            "notePlaceholder": "For example: monthly transfer",
+            "empty": "No contributions recorded yet.",
+            "added": "Contribution added successfully.",
+            "delete": {
+                "title": "Delete contribution",
+                "confirm": "Delete this contribution? The saved total will be updated.",
+                "response": "Contribution deleted successfully."
+            }
+        }
+    },
+    "subscriptions": {
+        "title": "Subscriptions",
+        "subtitle": "Track recurring charges and know how much they cost you each month.",
+        "addButton": "Add subscription",
+        "count": "Subscriptions: {{count}}",
+        "upcomingBadge": "{{count}} upcoming",
+        "pausedBadge": "{{count}} paused",
+        "summary": {
+            "active": "Active",
+            "monthly": "Estimated monthly",
+            "annual": "Estimated annual",
+            "overdue": "Overdue"
+        },
+        "status": {
+            "paused": "Paused",
+            "overdue": "Overdue",
+            "today": "Today",
+            "upcoming": "Upcoming"
+        },
+        "frequency": {
+            "weekly": "Weekly",
+            "biweekly": "Every two weeks",
+            "monthly": "Monthly",
+            "quarterly": "Quarterly",
+            "semiannual": "Every six months",
+            "yearly": "Yearly"
+        },
+        "monthlyEquivalent": "{{amount}} / month",
+        "annualEquivalent": "{{amount}} / year",
+        "nextCharge": "Next charge",
+        "dueToday": "Today",
+        "dueTomorrow": "Tomorrow",
+        "dueIn": "In {{count}} days",
+        "daysOverdue": "{{count}} days overdue",
+        "reminderDays": "Reminder {{count}} days before",
+        "noReminder": "No reminder",
+        "add": {
+            "response": "Subscription added successfully."
+        },
+        "update": {
+            "response": "Subscription updated successfully."
+        },
+        "pause": {
+            "title": "Pause subscription",
+            "response": "Subscription paused successfully."
+        },
+        "resume": {
+            "title": "Resume subscription",
+            "response": "Subscription resumed successfully."
+        },
+        "delete": {
+            "title": "Delete subscription",
+            "confirm": "Delete the subscription '{{name}}'?",
+            "response": "Subscription deleted successfully."
+        },
+        "empty": {
+            "title": "No subscriptions yet",
+            "description": "Add recurring payments like internet, mobile data or a gym to see your next charges.",
+            "action": "Add subscription"
+        },
+        "dashboard": {
+            "viewAll": "View subscriptions",
+            "empty": "You have no active subscriptions yet.",
+            "create": "Add a subscription",
+            "active": "{{count}} active",
+            "next": "Next charge",
+            "overdue": "{{count}} overdue",
+            "paused": "{{count}} paused"
+        },
+        "form": {
+            "addTitle": "Add subscription",
+            "updateTitle": "Update subscription",
+            "name": "Name",
+            "nameRequired": "The subscription name is required.",
+            "amount": "Amount per charge",
+            "amountRequired": "The amount must be greater than 0.",
+            "frequency": "Frequency",
+            "frequencyInvalid": "The frequency is not valid.",
+            "category": "Category",
+            "categoryRequired": "The category is required.",
+            "noCategories": "No categories",
+            "noCategoriesHint": "Create a category before adding a subscription.",
+            "nextChargeDate": "Next charge date",
+            "nextChargeDateRequired": "The next charge date is required.",
+            "nextChargeDateInvalid": "The next charge date is not valid.",
+            "reminderDays": "Reminder days (optional)",
+            "reminderDaysHint": "Days before the charge to notify you. Leave it empty to disable the reminder.",
+            "reminderDaysInvalid": "The reminder days must be a whole number between 0 and 365.",
+            "notes": "Notes (optional)",
+            "notesPlaceholder": "For example: family plan",
+            "active": "Active subscription",
+            "activeHint": "Paused subscriptions do not count in the estimates or send reminders.",
+            "mandatory": "Fields marked with the symbol (*) are mandatory."
+        }
+    },
     "category": {
         "title": "Categories",
         "noItems": "There are not categories to show.",
@@ -209,6 +461,9 @@
         "dateRequired": "The date is required.",
         "dueDate": "Due date",
         "dueDateBeforeDate": "The due date cannot be earlier than the debt date.",
+        "reminderDays": "Reminder days",
+        "reminderDaysHint": "Days before the due date to notify you. Leave it empty to disable the reminder.",
+        "reminderDaysInvalid": "The reminder days must be a whole number between 0 and 365.",
         "description": "Description",
         "mandatory": "Fields marked with the symbol (*) are mandatory.",
         "typeLockedAfterPayment": "The debt type cannot be changed after a payment has been recorded.",
@@ -250,6 +505,8 @@
             "paidAmount": "Paid amount",
             "pendingAmount": "Pending amount",
             "noDueDate": "No due date",
+            "reminderOnDueDate": "On the due date",
+            "reminderDaysBefore": "{{days}} days before",
             "progress": "{{percent}}% paid",
             "payments": "Payments",
             "noPayments": "There are no payments yet.",
@@ -379,12 +636,35 @@
             "categories": "Categories"
         }
     },
+    "notifications": {
+        "title": "Notifications",
+        "empty": "You have no notifications.",
+        "error": "Notifications could not be loaded.",
+        "markAllRead": "Mark all as read",
+        "debt": {
+            "receivable": "{{person}} owes you {{amount}}",
+            "payable": "You owe {{person}} {{amount}}",
+            "dueToday": "Due today",
+            "dueTomorrow": "Due tomorrow",
+            "dueIn": "Due in {{count}} days",
+            "overdue": "Overdue by {{count}} days"
+        },
+        "budget": {
+            "near": "{{category}} is at {{percent}}% of its {{amount}} budget ({{spent}} spent)",
+            "exceeded": "{{category}} exceeded its {{amount}} budget ({{spent}} spent)",
+            "meta": "{{period}} · {{percent}}% used"
+        },
+        "subscription": {
+            "upcoming": "{{name}} has a charge of {{amount}}"
+        }
+    },
     "profile": {
         "title": "Profile",
         "menu": {
             "title": "Menu",
             "information": "Information",
             "security": "Security",
+            "notifications": "Notifications",
             "data": "Data"
         },
         "information": {
@@ -414,6 +694,20 @@
             "passwordDesc": "Change the password of your account.",
             "twoStepDesc": "Manage two-step verification for your account.",
             "disablePrompt": "Enter the 6-digit code we sent to your email to confirm the deactivation."
+        },
+        "notifications": {
+            "inApp": "In-app notifications",
+            "inAppDesc": "Show debt, budget and subscription alerts in the notification bell.",
+            "email": "Email notifications",
+            "emailDesc": "Send debt, budget and subscription alerts to your account email.",
+            "emailUnavailable": "Email delivery is not configured on this server.",
+            "defaultDays": "Default reminder days",
+            "defaultDaysDesc": "Used to prefill the reminder when adding a debt.",
+            "locale": "Email language",
+            "localeDesc": "Language used for reminder emails.",
+            "timeZone": "Time zone",
+            "timeZoneDesc": "Reminder emails are sent during the day in this time zone.",
+            "invalidDays": "The default reminder days must be a whole number between 0 and 365."
         },
         "data": {
             "import": {
@@ -446,6 +740,7 @@
         "cancel": "Cancel",
         "close": "Close",
         "saving": "Saving…",
+        "loading": "Loading…",
         "no": "No",
         "yes": "Yes",
         "next": "Next",
@@ -482,6 +777,9 @@
             "accounts": "Accounts",
             "categories": "Categories",
             "debts": "Debts",
+            "budgets": "Budgets",
+            "savings": "Savings",
+            "subscriptions": "Subscriptions",
             "profile": "Profile",
             "logout": "Log out",
             "settings": "Settings",

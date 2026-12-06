@@ -30,6 +30,13 @@ export class DebtController extends ControllerBase {
         this.translator = translator;
     }
 
+    private getReminderDaysBefore(value: any): number | undefined {
+        // vacio/null significan "sin recordatorio"; el dominio valida el resto
+        if (value === undefined || value === null || value === "") return undefined;
+
+        return Number(value);
+    }
+
     setup(): void {
         this.router.post("/add", UserAuthenticate, async (req, res) => {
             if (!req.body.person || 
@@ -58,10 +65,13 @@ export class DebtController extends ControllerBase {
                     dayjs.utc(String(req.body.dueDate)).toDate() : undefined;
                 const description: string | undefined = req.body.description ?? undefined;
                 const id: string | undefined = req.body.id ?? undefined;
+                const reminderDaysBefore: number | undefined = 
+                    this.getReminderDaysBefore(req.body.reminderDaysBefore);
 
                 const debt = new Debt(this.translator, person, type, amount, date, 
                     id, idUser, 
-                    description, dueDate);
+                    description, dueDate, 
+                    0, 0, undefined, reminderDaysBefore);
 
                 await this.repository.add(debt);
                 res.status(201).send(this.translator.translate("debts.success.debtAdded"));
@@ -96,11 +106,17 @@ export class DebtController extends ControllerBase {
                 const description: string | undefined = (req.body.description !== undefined) ? 
                     (req.body.description === null ? undefined : req.body.description) : 
                     current.description;
+                // sin fecha de vencimiento se descarta cualquier recordatorio;
+                // si el campo no viene en el body se conserva el actual
+                const reminderDaysBefore: number | undefined = (!dueDate) ? undefined : 
+                    (req.body.reminderDaysBefore === undefined) ? current.reminderDaysBefore : 
+                        this.getReminderDaysBefore(req.body.reminderDaysBefore);
 
                 const debt = new Debt(this.translator, person, type, amount, date, 
                     current.id, current.idUser, 
                     description, dueDate, 
-                    current.paidAmount, current.paymentCount);
+                    current.paidAmount, current.paymentCount, 
+                    undefined, reminderDaysBefore);
 
                 await this.service.update(idUser, debt);
                 res.send(this.translator.translate("debts.success.debtUpdated"));
@@ -254,6 +270,7 @@ export class DebtController extends ControllerBase {
             }
         });
         this.router.delete("/payment/delete/:idDebt/:id", UserAuthenticate, async (req, res) => {
+
             try {
                 const idUser: string = req.user!.id;
                 const idDebt: string = this.getQueryString(req.params.idDebt!);

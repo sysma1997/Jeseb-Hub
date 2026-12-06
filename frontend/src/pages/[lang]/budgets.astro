@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getLocaleFromUrl, createTranslations } from "../../core/shared/infrastructure/i18n/server";
+
+import Layout from "../../layouts/Layout.astro";
+import Content from "../../components/shared/Content.astro";
+
+import Alert from "../../components/modals/Alert.astro";
+import Confirm from "../../components/modals/Confirm.astro";
+
+import { List } from "../../components/budgets/List";
+
+import "../../styles/budgets/index.css";
+
+export const getStaticPaths = (() => {
+    return [
+        { params: { lang: "en" } }, 
+        { params: { lang: "es" } }
+    ];
+}) satisfies GetStaticPaths;
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = createTranslations(locale);
+---
+
+<Layout locale={locale} title={t("budget.title")}>
+    <Content locale={locale}>
+        <List client:only="react" />
+    </Content>
+
+    <Confirm locale={locale} />
+    <Alert locale={locale} />
+</Layout>

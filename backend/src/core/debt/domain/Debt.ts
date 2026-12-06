@@ -26,6 +26,8 @@ export class Debt implements Base {
     public readonly date: Date;
     public readonly description?: string | undefined;
     public readonly dueDate?: Date | undefined;
+    // dias de antelacion con los que se recuerda esta deuda. undefined = sin aviso
+    public readonly reminderDaysBefore?: number | undefined;
 
     // se calculan a partir de los abonos registrados; nunca se escriben a mano
     public readonly paidAmount: number;
@@ -41,7 +43,7 @@ export class Debt implements Base {
         id?: string | undefined, idUser?: string | undefined, 
         description?: string | undefined, dueDate?: Date | undefined, 
         paidAmount: number = 0, paymentCount: number = 0, 
-        user?: User | undefined) {
+        user?: User | undefined, reminderDaysBefore?: number | undefined) {
         this.translator = translator;
 
         if (!person || 
@@ -69,6 +71,14 @@ export class Debt implements Base {
             dayjs.utc(dueDate).startOf("day").isBefore(dayjs.utc(date).startOf("day"))) 
             throw new Error(translator.translate("debts.errors.dueDateBeforeDate"));
 
+        if (reminderDaysBefore !== undefined && reminderDaysBefore !== null) {
+            if (!dueDate)
+                throw new Error(translator.translate("debts.errors.reminderRequiresDueDate"));
+            if (!Number.isSafeInteger(reminderDaysBefore) || 
+                reminderDaysBefore < 0 || reminderDaysBefore > 365)
+                throw new Error(translator.translate("debts.errors.reminderDaysInvalid"));
+        }
+
         if (!Number.isSafeInteger(paidAmount) || paidAmount < 0) 
             throw new Error(translator.translate("debts.errors.paidAmountInvalid"));
 
@@ -83,6 +93,7 @@ export class Debt implements Base {
         this.date = date;
         this.description = description;
         this.dueDate = dueDate;
+        this.reminderDaysBefore = reminderDaysBefore ?? undefined;
 
         this.paidAmount = paidAmount;
         this.paymentCount = paymentCount;
@@ -117,13 +128,16 @@ export class Debt implements Base {
             dayjs.utc(dto.dueDate as any).toDate() : undefined;
         const paidAmount: number = (dto.paidAmount === undefined || dto.paidAmount === null) ? 
             0 : Money.toCents(dto.paidAmount);
+        const reminderDaysBefore: number | undefined = 
+            (dto.reminderDaysBefore === undefined || dto.reminderDaysBefore === null) ? 
+                undefined : Number(dto.reminderDaysBefore);
 
         let user: User | undefined = (dto.user) ? User.FromDto(translator, dto.user) : undefined;
         return new Debt(translator, dto.person, dto.type, Money.toCents(dto.amount as any), date, 
             dto.id, dto.idUser, 
             dto.description, dueDate, 
             paidAmount, dto.paymentCount ?? 0, 
-            user);
+            user, reminderDaysBefore);
     }
 
     get pendingAmount(): number {
@@ -141,42 +155,52 @@ export class Debt implements Base {
             this.id, this.idUser, 
             this.description, this.dueDate, 
             this.paidAmount, this.paymentCount, 
-            this.user);
+            this.user, this.reminderDaysBefore);
     }
     setType(type: boolean): Debt {
         return new Debt(this.translator, this.person, type, this.amount, this.date, 
             this.id, this.idUser, 
             this.description, this.dueDate, 
             this.paidAmount, this.paymentCount, 
-            this.user);
+            this.user, this.reminderDaysBefore);
     }
     setAmount(amount: number): Debt {
         return new Debt(this.translator, this.person, this.type, amount, this.date, 
             this.id, this.idUser, 
             this.description, this.dueDate, 
             this.paidAmount, this.paymentCount, 
-            this.user);
+            this.user, this.reminderDaysBefore);
     }
     setDate(date: Date): Debt {
         return new Debt(this.translator, this.person, this.type, this.amount, date, 
             this.id, this.idUser, 
             this.description, this.dueDate, 
             this.paidAmount, this.paymentCount, 
-            this.user);
+            this.user, this.reminderDaysBefore);
     }
     setDescription(description?: string | undefined): Debt {
         return new Debt(this.translator, this.person, this.type, this.amount, this.date, 
             this.id, this.idUser, 
             description, this.dueDate, 
             this.paidAmount, this.paymentCount, 
-            this.user);
+            this.user, this.reminderDaysBefore);
     }
     setDueDate(dueDate?: Date | undefined): Debt {
+        // sin fecha de vencimiento no tiene sentido conservar el recordatorio
+        const reminderDaysBefore = (dueDate) ? this.reminderDaysBefore : undefined;
+
         return new Debt(this.translator, this.person, this.type, this.amount, this.date, 
             this.id, this.idUser, 
             this.description, dueDate, 
             this.paidAmount, this.paymentCount, 
-            this.user);
+            this.user, reminderDaysBefore);
+    }
+    setReminderDaysBefore(reminderDaysBefore?: number | undefined): Debt {
+        return new Debt(this.translator, this.person, this.type, this.amount, this.date, 
+            this.id, this.idUser, 
+            this.description, this.dueDate, 
+            this.paidAmount, this.paymentCount, 
+            this.user, reminderDaysBefore);
     }
 
     toDto(): DebtDto {
@@ -188,7 +212,10 @@ export class Debt implements Base {
             paidAmount: Money.fromCents(this.paidAmount), 
             pendingAmount: Money.fromCents(this.pendingAmount), 
             status: this.getStatus(), 
-            paymentCount: this.paymentCount
+            paymentCount: this.paymentCount, 
+            // se envia null de forma explicita para poder borrar el recordatorio
+            // al actualizar la deuda
+            reminderDaysBefore: this.reminderDaysBefore ?? null
         };
 
         if (this.id) dto.id = this.id;
@@ -214,6 +241,7 @@ export interface DebtDto {
     pendingAmount: number;
     status: DebtStatus;
     paymentCount: number;
+    reminderDaysBefore: number | null;
 
     id?: string;
     idUser?: string;

@@ -5,7 +5,7 @@ import dayjsUtc from "dayjs/plugin/utc";
 import bcrypt from "bcryptjs";
 
 import { User } from "../domain/User";
-import type { UserConfig } from "../domain/User";
+import type { NotificationPreferencesInput, UserConfig } from "../domain/User";
 import { UserRepository } from "../domain/UserRepository";
 import { TranslatorRepository } from "../../shared/domain/TranslatorRepository";
 
@@ -114,22 +114,61 @@ export class UserPrismaRepository implements UserRepository {
         const user = await this.prisma.user.findUnique({ where: { id } });
         if (!user) throw new Error(this.translator.translate("users.errors.notFound"));
 
-        let _config: UserConfig = config;
-        if (user.config) {
-            _config = user.config as unknown as UserConfig;
-            _config.twoStep.active = config.twoStep.active;
-            _config.twoStep.type = config.twoStep.type;
-        }
+        // se conservan las demas claves del config (notificaciones, idioma, zona)
+        // en vez de reemplazar el objeto completo
+        const current = (user.config ?? {}) as unknown as UserConfig;
+        const merged: UserConfig = {
+            ...current,
+            twoStep: {
+                active: config.twoStep.active, 
+                type: config.twoStep.type
+            }
+        };
 
         await this.prisma.user.update({
             where: { id }, 
             data: {
-                config: _config as unknown as Prisma.InputJsonValue
+                config: merged as unknown as Prisma.InputJsonValue
+            }
+        });
+    }
+    async updateNotifications(id: string, preferences: NotificationPreferencesInput): Promise<void> {
+        const user = await this.prisma.user.findUnique({ where: { id } });
+        if (!user) throw new Error(this.translator.translate("users.errors.notFound"));
+
+        const current = (user.config ?? {}) as unknown as UserConfig;
+        const merged: UserConfig = {
+            ...current,
+            twoStep: current.twoStep ?? { active: false, type: "Email" },
+            notifications: {
+                channels: {
+                    inApp: preferences.inApp,
+                    email: preferences.email
+                },
+                debtDueSoon: {
+                    defaultDaysBefore: preferences.defaultDaysBefore
+                }
+            }
+        };
+
+        if (preferences.locale !== undefined) merged.locale = preferences.locale;
+        if (preferences.timeZone !== undefined) merged.timeZone = preferences.timeZone;
+
+        await this.prisma.user.update({
+            where: { id }, 
+            data: {
+                config: merged as unknown as Prisma.InputJsonValue
             }
         });
     }
 
     async deleteAllData(id: string): Promise<void> {
+        await this.prisma.notification.deleteMany({
+            where: { idUser: id }
+        });
+        await this.prisma.budget.deleteMany({
+            where: { idUser: id }
+        });
         await this.prisma.debtPayment.deleteMany({
             where: { idUser: id }
         });

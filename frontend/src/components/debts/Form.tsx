@@ -6,6 +6,8 @@ import { v4 as Uuid } from "uuid";
 import { Debt } from "../../core/debt/domain/Debt";
 import type { DebtRepository } from "../../core/debt/domain/DebtRepository";
 import { DebtApiRepository } from "../../core/debt/infrastructure/DebtApiRepository";
+import type { NotificationRepository } from "../../core/notification/domain/NotificationRepository";
+import { NotificationApiRepository } from "../../core/notification/infrastructure/NotificationApiRepository";
 
 import { MessageBuilder } from "../../core/shared/domain/MessageBuilder";
 import { Money } from "../../core/shared/domain/Money";
@@ -20,18 +22,23 @@ import "../../styles/debts/form.css";
 dayjs.extend(dayjsUtc);
 
 const repository: DebtRepository = new DebtApiRepository();
+const notificationRepository: NotificationRepository = new NotificationApiRepository();
 
 export const Form = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [editing, setEditing] = useState<Debt | undefined>(undefined);
     const [saving, setSaving] = useState<boolean>(false);
     const personRef = useRef<HTMLInputElement>(null);
+    // el valor por defecto se toma de las preferencias, pero se guarda en un
+    // ref para que el modal abierto por el evento use siempre el valor vigente
+    const defaultReminderDaysRef = useRef<number>(3);
 
     const [person, setPerson] = useState<string>("");
     const [type, setType] = useState<boolean>(true);
     const [amount, setAmount] = useState<string>("");
     const [date, setDate] = useState<string>("");
     const [dueDate, setDueDate] = useState<string>("");
+    const [reminderDaysBefore, setReminderDaysBefore] = useState<string>("");
     const [description, setDescription] = useState<string>("");
 
     const reset = () => {
@@ -41,9 +48,21 @@ export const Form = () => {
         setAmount("");
         setDate(dayjs().format("YYYY-MM-DD"));
         setDueDate("");
+        setReminderDaysBefore(String(defaultReminderDaysRef.current));
         setDescription("");
         setSaving(false);
     };
+
+    useEffect(() => {
+        notificationRepository.getPreferences()
+            .then(preferences => {
+                defaultReminderDaysRef.current = preferences.defaultDaysBefore;
+            })
+            .catch((err: any) => {
+                // si falla la preferencia se conserva el valor por defecto
+                if (err instanceof Error) console.error(err);
+            });
+    }, []);
 
     useEffect(() => {
         const openAdd = () => {
@@ -57,6 +76,8 @@ export const Form = () => {
             setAmount(debt.amount.toString());
             setDate(dayjs(debt.date).format("YYYY-MM-DD"));
             setDueDate(debt.dueDate ? dayjs(debt.dueDate).format("YYYY-MM-DD") : "");
+            setReminderDaysBefore(debt.reminderDaysBefore !== undefined ? 
+                String(debt.reminderDaysBefore) : "");
             setDescription(debt.description ?? "");
             setSaving(false);
             setOpen(true);
@@ -105,6 +126,14 @@ export const Form = () => {
         if (date && dueDate && dayjs(dueDate).isBefore(dayjs(date), "day"))
             messages.add(t("debt.dueDateBeforeDate"));
 
+        // el recordatorio es opcional y solo tiene sentido con fecha de vencimiento
+        let reminder: number | undefined = undefined;
+        if (dueDate && reminderDaysBefore.trim() !== "") {
+            reminder = Number(reminderDaysBefore);
+            if (!Number.isSafeInteger(reminder) || reminder < 0 || reminder > 365)
+                messages.add(t("debt.reminderDaysInvalid"));
+        }
+
         if (editing && amountCents > 0 && amountCents < Money.toCents(editing.paidAmount))
             messages.add(t("debt.amountBelowPaid", {
                 paid: FormatNumber(editing.paidAmount)
@@ -122,7 +151,8 @@ export const Form = () => {
                 editing?.id ?? Uuid(), editing?.idUser,
                 description.trim() || undefined,
                 dueDate ? dayjs(dueDate).toDate() : undefined,
-                editing?.paidAmount ?? 0, editing?.paymentCount ?? 0);
+                editing?.paidAmount ?? 0, editing?.paymentCount ?? 0, 
+                undefined, reminder);
 
             if (editing) await repository.update(debt);
             else await repository.add(debt);
@@ -184,9 +214,28 @@ export const Form = () => {
                 <div className="field">
                     <label className="label" htmlFor="debtFormDueDate">{t("debt.dueDate")}:</label>
                     <input id="debtFormDueDate" className="input" type="date"
-                        value={dueDate} onChange={e => setDueDate(e.target.value)} />
+                        value={dueDate} onChange={e => {
+                            const value: string = e.target.value;
+                            if (!value) setReminderDaysBefore("");
+                            else if (!dueDate && !reminderDaysBefore.trim()) 
+                                setReminderDaysBefore(String(defaultReminderDaysRef.current));
+                            setDueDate(value);
+                        }} />
                 </div>
             </div>
+
+            {dueDate && (
+                <div className="field debtFormReminder">
+                    <label className="label" htmlFor="debtFormReminder">
+                        {t("debt.reminderDays")}:
+                    </label>
+                    <input id="debtFormReminder" className="input" type="number"
+                        min="0" max="365" step="1" inputMode="numeric"
+                        value={reminderDaysBefore}
+                        onChange={e => setReminderDaysBefore(e.target.value)} />
+                    <p className="debtFormHint">{t("debt.reminderDaysHint")}</p>
+                </div>
+            )}
 
             <div className="field debtFormDescription">
                 <label className="label" htmlFor="debtFormDescription">{t("debt.description")}:</label>

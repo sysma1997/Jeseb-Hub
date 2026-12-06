@@ -9,6 +9,9 @@ import Layout from "../../layouts/Layout.astro";
 import Content from "../../components/shared/Content.astro";
 
 import { TransactionListMini } from "../../components/index/TransactionListMini";
+import { BudgetSummary } from "../../components/index/BudgetSummary";
+import { SavingsSummary } from "../../components/index/SavingsSummary";
+import { SubscriptionSummary } from "../../components/index/SubscriptionSummary";
 
 import "../../styles/index/index.css";
 
@@ -94,6 +97,12 @@ const t = createTranslations(locale);
                     </div>
                 </div>
             </div>
+
+            <BudgetSummary client:only="react" />
+
+            <SavingsSummary client:only="react" />
+
+            <SubscriptionSummary client:only="react" />
 
             <!-- Gráficos de Categorías -->
             <div class="charts-grid">

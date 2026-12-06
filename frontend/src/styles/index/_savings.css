@@ -1,0 +1,206 @@
+.savingsDashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 30px;
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.savingsDashboard.is-loading {
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.savingsDashboard.is-loading p {
+    margin: 0;
+}
+
+.savingsDashboardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.savingsDashboardTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.savingsDashboardIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+.savingsDashboardLink {
+    color: var(--global-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.savingsDashboardLink:hover {
+    text-decoration: underline;
+}
+
+.savingsDashboardStats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.savingsDashboardStats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.savingsDashboardLabel {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.savingsDashboardStats strong {
+    color: var(--global-text);
+    font-size: 1.1rem;
+}
+
+.savingsDashboardStats small {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+}
+
+.savingsDashboardBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.savingsDashboardBadge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.savingsDashboardBadge.completed {
+    color: #1d4ed8;
+    background: rgba(59, 130, 246, 0.14);
+}
+
+.savingsDashboardList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.savingsDashboardList li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.savingsDashboardItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+}
+
+.savingsDashboardName {
+    color: var(--global-text);
+    font-weight: 600;
+}
+
+.savingsDashboardStatus {
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.savingsDashboardStatus.active {
+    color: #008f7d;
+}
+
+.savingsDashboardStatus.completed {
+    color: #3b82f6;
+}
+
+.savingsDashboardProgress {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--global-hover);
+}
+
+.savingsDashboardProgressBar {
+    height: 100%;
+    border-radius: 999px;
+    background: #00a896;
+}
+
+.savingsDashboardProgressBar.completed {
+    background: #3b82f6;
+}
+
+.savingsDashboardAmount {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+}
+
+.savingsDashboardEmpty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.85rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.savingsDashboardEmpty p {
+    margin: 0;
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.savingsDashboardEmpty .btn-primary {
+    text-decoration: none;
+}
+
+@media screen and (max-width: 640px) {
+    .savingsDashboardStats {
+        grid-template-columns: 1fr;
+    }
+    .savingsDashboardEmpty {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

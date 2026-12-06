@@ -1,0 +1,308 @@
+:root {
+    --savings-active: #00a896;
+    --savings-completed: #3b82f6;
+}
+
+.savingsPage {
+    padding: 1rem;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.savingsHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.savingsTitle {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.savingsSubtitle {
+    margin: 0.25rem 0 0;
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.savingsPage .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.savingsPage .btn-primary svg {
+    width: 18px;
+    height: 18px;
+}
+
+.savingsSummary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.savingsSummaryCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem;
+    border-radius: 12px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.savingsSummaryLabel {
+    color: var(--global-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.savingsSummaryValue {
+    color: var(--global-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.savingsToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.savingsCount {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.savingsCountBadge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.savingsCountBadge.completed {
+    color: var(--savings-completed);
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.savingsLoading {
+    padding: 2rem;
+    text-align: center;
+    color: var(--global-text-muted);
+}
+
+.savingsEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 3rem 1.5rem;
+    border-radius: 14px;
+    border: 1px dashed var(--global-border);
+    background: var(--global-bg);
+    color: var(--global-text-muted);
+    text-align: center;
+}
+
+.savingsEmpty svg {
+    color: var(--global-accent);
+}
+
+.savingsEmpty h3 {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1.1rem;
+}
+
+.savingsEmpty p {
+    margin: 0;
+    max-width: 420px;
+    font-size: 0.9rem;
+}
+
+.savingsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.savingsCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem;
+    border-radius: 14px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.savingsCardHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.savingsCardTitleGroup {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.savingsCardTitle {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.savingsStatus {
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.savingsStatus.active {
+    color: var(--savings-active);
+    background: rgba(0, 168, 150, 0.1);
+    border-color: rgba(0, 168, 150, 0.25);
+}
+
+.savingsStatus.completed {
+    color: var(--savings-completed);
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.savingsCardActions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.savingsIconButton {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: var(--global-border);
+    background: transparent;
+    color: var(--global-text-muted);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.savingsIconButton:hover {
+    background: var(--global-hover);
+    color: var(--global-accent);
+}
+
+.savingsIconButton.danger:hover {
+    color: var(--global-text-reject);
+    background: rgba(255, 56, 96, 0.08);
+}
+
+.savingsIconButton svg {
+    width: 16px;
+    height: 16px;
+}
+
+.savingsCardAmounts {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.savingsCardSaved {
+    color: var(--global-text);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.savingsCardTarget {
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.savingsProgress {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--global-hover);
+    overflow: hidden;
+}
+
+.savingsProgressBar {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--savings-active);
+    transition: width 0.3s ease;
+}
+
+.savingsProgressBar.completed {
+    background: var(--savings-completed);
+}
+
+.savingsCardMeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    color: var(--global-text);
+    font-size: 0.8rem;
+}
+
+.savingsCardMeta.muted {
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+}
+
+@media screen and (max-width: 900px) {
+    .savingsSummary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .savingsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .savingsPage {
+        padding: 0.75rem;
+    }
+    .savingsHeader {
+        align-items: stretch;
+    }
+    .savingsSummary {
+        grid-template-columns: 1fr;
+    }
+}

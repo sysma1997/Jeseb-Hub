@@ -31,11 +31,25 @@ export const getLanguageFromRequest = (req: any): string => {
     return defaultLanguage;
 };
 export class TranslatorI18nRepository implements TranslatorRepository {
+    private readonly fixed?: any;
+    private readonly locale?: string;
+
+    constructor(locale?: string) {
+        // los jobs en segundo plano no tienen peticion HTTP, asi que fijan el
+        // idioma por usuario en vez de depender del estado global de i18next
+        if (locale === "en" || locale === "es") {
+            this.locale = locale;
+            this.fixed = i18next.getFixedT(locale);
+        }
+    }
+
     translate(key: string, params?: Record<string, any>): string {
-        const result = (params) ? i18next.t(key, params) : i18next.t(key);
+        const result = (this.fixed) ? 
+            ((params) ? this.fixed(key, params) : this.fixed(key)) : 
+            ((params) ? i18next.t(key, params) : i18next.t(key));
         return (typeof result === "string") ? result : key;
     }
     getLocale(): string {
-        return i18next.language;
+        return this.locale ?? i18next.language;
     }
 }

@@ -57,6 +57,7 @@ export class DebtPrismaRepository implements DebtRepository {
                 amount: Money.toDecimalString(debt.amount), 
                 date: debt.date, 
                 dueDate: debt.dueDate ?? null, 
+                reminderDaysBefore: debt.reminderDaysBefore ?? null,
                 description: debt.description ?? null
             }
         });
@@ -70,6 +71,7 @@ export class DebtPrismaRepository implements DebtRepository {
                 amount: Money.toDecimalString(debt.amount), 
                 date: debt.date, 
                 dueDate: debt.dueDate ?? null, 
+                reminderDaysBefore: debt.reminderDaysBefore ?? null,
                 description: debt.description ?? null
             }
         });
@@ -150,6 +152,21 @@ export class DebtPrismaRepository implements DebtRepository {
         pagination.pages = (limit) ? Pagination.PageLength(total, limit) : 1;
 
         return pagination;
+    }
+
+    async getDueReminderCandidates(from: Date, until: Date): Promise<Debt[]> {
+        // el barrido es global, pero solo devuelve deudas con recordatorio y
+        // vencimiento dentro de la ventana; el servicio sigue comprobando el
+        // saldo pendiente y los dias exactos antes de crear la notificacion
+        const debts = await this.prisma.debt.findMany({
+            where: {
+                dueDate: { not: null, gte: from, lte: until },
+                reminderDaysBefore: { not: null }
+            },
+            include: { payments: { select: { amount: true } } }
+        });
+
+        return debts.map(debt => this.parse(debt));
     }
 
     async addPayment(idUser: string, payment: DebtPayment): Promise<void> {

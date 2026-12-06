@@ -1,0 +1,39 @@
+.budgetForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.budgetForm .field {
+    margin: 0;
+}
+
+.budgetForm .budgetFormNoCategories,
+.budgetForm .budgetFormMandatory {
+    grid-column: 1 / -1;
+}
+
+.budgetFormHint {
+    margin-top: 0.1rem;
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.budgetFormNoCategories {
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.1);
+    color: #b45309;
+}
+
+@media screen and (max-width: 640px) {
+    .budgetForm {
+        grid-template-columns: 1fr;
+    }
+    .budgetForm .budgetFormNoCategories,
+    .budgetForm .budgetFormMandatory {
+        grid-column: auto;
+    }
+}

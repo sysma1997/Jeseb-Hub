@@ -1,0 +1,175 @@
+.savingsDetailHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.savingsDetailName {
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.savingsDetailAmounts {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-top: 0.6rem;
+}
+
+.savingsDetailSaved {
+    color: var(--global-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.savingsDetailTarget {
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.savingsDetailMessage {
+    margin: 0.25rem 0 0;
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+}
+
+.savingsDetailMessage.is-completed {
+    color: var(--savings-completed);
+    font-weight: 600;
+}
+
+.savingsContributions {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: var(--global-border);
+}
+
+.savingsContributions h4 {
+    margin: 0 0 0.6rem;
+    color: var(--global-text);
+    font-size: 0.95rem;
+}
+
+.savingsContributionForm {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: var(--global-border);
+    background: var(--global-hover);
+}
+
+.savingsContributionFields {
+    flex: 1 1 420px;
+    display: grid;
+    grid-template-columns: minmax(110px, 0.7fr) minmax(140px, 0.9fr) minmax(160px, 1.4fr);
+    gap: 0.6rem;
+    align-items: start;
+}
+
+.savingsContributionFields .field {
+    margin: 0;
+}
+
+.savingsContributionForm .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
+
+.savingsContributionForm .btn-primary svg {
+    width: 18px;
+    height: 18px;
+}
+
+.savingsContributionsLoading,
+.savingsContributionsEmpty {
+    margin: 0.75rem 0 0;
+    color: var(--global-text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.savingsContributionList {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.savingsContributionItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    border: var(--global-border);
+    background: var(--global-bg);
+}
+
+.savingsContributionInfo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.savingsContributionAmount {
+    color: var(--global-text);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.savingsContributionMeta {
+    color: var(--global-text-muted);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+
+.savingsContributionDelete {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: var(--global-border);
+    background: transparent;
+    color: var(--global-text-muted);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.savingsContributionDelete:hover {
+    color: var(--global-text-reject);
+    background: rgba(255, 56, 96, 0.08);
+}
+
+.savingsContributionDelete svg {
+    width: 15px;
+    height: 15px;
+}
+
+@media screen and (max-width: 640px) {
+    .savingsContributionFields {
+        grid-template-columns: 1fr;
+    }
+    .savingsContributionForm .btn-primary {
+        width: 100%;
+    }
+}
