@@ -253,6 +253,7 @@
         "success": {
             "added": "Suscripción agregada correctamente.",
             "updated": "Suscripción actualizada correctamente.",
+            "paid": "Suscripción marcada como pagada correctamente.",
             "deleted": "Suscripción eliminada correctamente."
         }
     },

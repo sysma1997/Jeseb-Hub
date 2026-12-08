@@ -64,6 +64,23 @@ describe("Subscription Service", () => {
         expect(repository.update).toHaveBeenCalledWith(subscription);
     });
 
+    it("advances the next charge date when marking a subscription as paid.", async () => {
+        const subscription = buildSubscription("monthly",
+            new Date("2026-01-05T00:00:00.000Z"));
+        repository.get.mockResolvedValue(subscription);
+
+        await service.markPaid(idUser, idSubscription, now);
+
+        expect(repository.get).toHaveBeenCalledWith(idUser, idSubscription);
+        expect(repository.update).toHaveBeenCalledWith(expect.objectContaining({
+            id: idSubscription,
+            idUser,
+            active: true,
+            nextChargeDate: new Date("2026-02-05T00:00:00.000Z")
+        }));
+        expect(categories.search).not.toHaveBeenCalled();
+    });
+
     it("calculates the list summary from active subscriptions.", async () => {
         const monthly = buildSubscription("monthly", 
             new Date("2026-01-12T00:00:00.000Z"), true, idSubscription);

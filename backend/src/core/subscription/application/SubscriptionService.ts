@@ -43,6 +43,31 @@ export class SubscriptionService {
         await this.repository.update(subscription);
     }
 
+    // registra el pago del periodo actual y adelanta la proxima fecha de
+    // cobro. No crea transacciones ni modifica saldos.
+    async markPaid(idUser: string, id: string,
+        now: Date = new Date()): Promise<void> {
+        const subscription: Subscription = await this.repository.get(idUser, id);
+        const nextChargeDate: Date =
+            subscription.NextChargeDateAfterPayment(now);
+
+        const updated = new Subscription(this.translator,
+            subscription.name,
+            subscription.amount,
+            subscription.frequency,
+            subscription.category,
+            nextChargeDate,
+            subscription.active,
+            subscription.reminderDaysBefore,
+            subscription.notes,
+            subscription.id,
+            subscription.idUser,
+            subscription.createdAt,
+            subscription.updatedAt);
+
+        await this.repository.update(updated);
+    }
+
     async delete(idUser: string, id: string): Promise<void> {
         await this.repository.delete(idUser, id);
     }

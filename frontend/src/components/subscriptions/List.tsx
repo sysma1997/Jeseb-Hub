@@ -47,6 +47,7 @@ const dueLabel = (days: number): string => {
 export const List = () => {
     const [data, setData] = useState<SubscriptionList>(emptyList());
     const [loading, setLoading] = useState<boolean>(true);
+    const [payingId, setPayingId] = useState<string | null>(null);
 
     const load = async () => {
         setLoading(true);
@@ -115,6 +116,28 @@ export const List = () => {
                 window.showAlert(err.message);
             }
         }
+    };
+
+    const markPaid = (subscription: SubscriptionViewDto) => {
+        window.showConfirm(
+            t("subscriptions.pay.confirm", { name: subscription.name }),
+            t("subscriptions.pay.title"),
+            async () => {
+                setPayingId(subscription.id);
+                try {
+                    await repository.markPaid(subscription.id);
+                    Notify("subscription:changed");
+                    window.showAlert(t("subscriptions.pay.response"),
+                        t("subscriptions.pay.title"));
+                } catch (err: any) {
+                    if (err instanceof Error) {
+                        console.error(err);
+                        window.showAlert(err.message);
+                    }
+                } finally {
+                    setPayingId(null);
+                }
+            });
     };
 
     const summary = data.summary;
@@ -258,6 +281,18 @@ export const List = () => {
                                 t("subscriptions.status.paused")}
                         </span>
                     </div>
+
+                    {subscription.active &&
+                        (subscription.status === "overdue" ||
+                            subscription.status === "today") &&
+                        <button type="button" className="subscriptionsPayButton"
+                            disabled={payingId === subscription.id}
+                            onClick={() => markPaid(subscription)}>
+                            <Icon icon="solar:check-circle-bold" />
+                            {t(payingId === subscription.id ?
+                                "subscriptions.pay.saving" :
+                                "subscriptions.pay.button")}
+                        </button>}
 
                     <div className="subscriptionsCardMeta muted">
                         <span>{subscription.reminderDaysBefore !== undefined && 

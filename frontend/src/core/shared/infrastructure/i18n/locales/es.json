@@ -376,6 +376,13 @@
             "title": "Reanudar suscripción",
             "response": "Suscripción reanudada correctamente."
         },
+        "pay": {
+            "title": "Marcar suscripción como pagada",
+            "button": "Marcar como pagada",
+            "saving": "Guardando...",
+            "confirm": "¿Marcar la suscripción '{{name}}' como pagada? La próxima fecha de cobro se moverá al siguiente periodo.",
+            "response": "Suscripción marcada como pagada. Se actualizó la próxima fecha de cobro."
+        },
         "delete": {
             "title": "Eliminar suscripción",
             "confirm": "¿Eliminar la suscripción '{{name}}'?",

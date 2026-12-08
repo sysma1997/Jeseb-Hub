@@ -253,6 +253,7 @@
         "success": {
             "added": "Subscription added successfully.",
             "updated": "Subscription updated successfully.",
+            "paid": "Subscription marked as paid successfully.",
             "deleted": "Subscription deleted successfully."
         }
     },

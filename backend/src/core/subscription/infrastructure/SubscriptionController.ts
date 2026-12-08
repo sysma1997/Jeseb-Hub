@@ -147,6 +147,18 @@ export class SubscriptionController extends ControllerBase {
             }
         });
 
+        this.router.post("/pay/:id", UserAuthenticate, async (req, res) => {
+            try {
+                const idUser: string = req.user!.id;
+                const id: string = this.getQueryString(req.params.id!);
+
+                await this.service.markPaid(idUser, id);
+                res.send(this.translator.translate("subscriptions.success.paid"));
+            } catch (err: any) {
+                if (err instanceof Error) res.status(400).send(err.message);
+            }
+        });
+
         this.router.delete("/delete/:id", UserAuthenticate, async (req, res) => {
             try {
                 const idUser: string = req.user!.id;

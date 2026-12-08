@@ -19,6 +19,13 @@ export class SubscriptionApiRepository extends Api implements SubscriptionReposi
             throw new Error(response.data);
     }
 
+    async markPaid(id: string): Promise<void> {
+        const response: ApiResponse = await this.fetch(
+            ApiMethods.POST, `subscription/pay/${encodeURIComponent(id)}`);
+        if (response.status >= 400)
+            throw new Error(response.data);
+    }
+
     async delete(id: string): Promise<void> {
         const response: ApiResponse = await this.fetch(
             ApiMethods.DELETE, `subscription/delete/${id}`);

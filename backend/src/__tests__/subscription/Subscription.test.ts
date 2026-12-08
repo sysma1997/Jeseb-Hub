@@ -67,6 +67,33 @@ describe("Subscription", () => {
         expect(paused.Status(now)).toBe("paused");
     });
 
+    it("advances the next charge date after a payment in UTC.", () => {
+        const monthlyOverdue = new Subscription(mockTranslator, "Internet",
+            4999, "monthly", "Services",
+            new Date("2026-01-05T00:00:00.000Z"));
+        const monthlyToday = new Subscription(mockTranslator, "Internet",
+            4999, "monthly", "Services",
+            new Date("2026-01-10T00:00:00.000Z"));
+        const monthlyMissed = new Subscription(mockTranslator, "Internet",
+            4999, "monthly", "Services",
+            new Date("2025-11-15T00:00:00.000Z"));
+        const weekly = new Subscription(mockTranslator, "Cleaner", 1000,
+            "weekly", "Home", new Date("2025-12-29T00:00:00.000Z"));
+        const yearly = new Subscription(mockTranslator, "Insurance", 12000,
+            "yearly", "Services", new Date("2025-01-01T00:00:00.000Z"));
+
+        expect(monthlyOverdue.NextChargeDateAfterPayment(now))
+            .toEqual(new Date("2026-02-05T00:00:00.000Z"));
+        expect(monthlyToday.NextChargeDateAfterPayment(now))
+            .toEqual(new Date("2026-02-10T00:00:00.000Z"));
+        expect(monthlyMissed.NextChargeDateAfterPayment(now))
+            .toEqual(new Date("2026-01-15T00:00:00.000Z"));
+        expect(weekly.NextChargeDateAfterPayment(now))
+            .toEqual(new Date("2026-01-12T00:00:00.000Z"));
+        expect(yearly.NextChargeDateAfterPayment(now))
+            .toEqual(new Date("2027-01-01T00:00:00.000Z"));
+    });
+
     it("builds a view with computed costs, days and status.", () => {
         const subscription = new Subscription(mockTranslator, "Internet", 4999, 
             "monthly", "Services", new Date("2026-01-12T00:00:00.000Z"), 

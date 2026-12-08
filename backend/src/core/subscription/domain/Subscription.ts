@@ -27,6 +27,18 @@ const AnnualCharges: Record<SubscriptionFrequency, number> = {
     yearly: 1
 };
 
+// duracion de cada periodo de cobro. Se usa para adelantar la proxima fecha
+// cuando el usuario marca el cobro actual como pagado.
+const FrequencySteps: Record<SubscriptionFrequency,
+    readonly [number, "week" | "month" | "year"]> = {
+    weekly: [1, "week"],
+    biweekly: [2, "week"],
+    monthly: [1, "month"],
+    quarterly: [3, "month"],
+    semiannual: [6, "month"],
+    yearly: [1, "year"]
+};
+
 export class Subscription implements Base {
     private readonly translator: TranslatorRepository;
 
@@ -129,6 +141,24 @@ export class Subscription implements Base {
         if (days === 0) return "today";
 
         return "upcoming";
+    }
+
+    // siguiente fecha de cobro cuando se registra el pago actual. Siempre
+    // avanza al menos un periodo y sigue avanzando si quedaron varios cobros
+    // vencidos, conservando el dia programado original.
+    NextChargeDateAfterPayment(now: Date = new Date()): Date {
+        const start = dayjs.utc(this.nextChargeDate).startOf("day");
+        const today = dayjs.utc(now).startOf("day");
+        const [step, unit] = FrequencySteps[this.frequency];
+
+        let cycles = 1;
+        let candidate = start.add(step, unit);
+        while (!candidate.isAfter(today, "day")) {
+            cycles++;
+            candidate = start.add(step * cycles, unit);
+        }
+
+        return candidate.startOf("day").toDate();
     }
 
     static FromDto(translator: TranslatorRepository, 

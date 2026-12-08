@@ -376,6 +376,13 @@
             "title": "Resume subscription",
             "response": "Subscription resumed successfully."
         },
+        "pay": {
+            "title": "Mark subscription as paid",
+            "button": "Mark as paid",
+            "saving": "Saving...",
+            "confirm": "Mark the subscription '{{name}}' as paid? Its next charge date will move to the next period.",
+            "response": "Subscription marked as paid. Its next charge date was updated."
+        },
         "delete": {
             "title": "Delete subscription",
             "confirm": "Delete the subscription '{{name}}'?",
