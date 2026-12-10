@@ -12,6 +12,7 @@ import { TransactionListMini } from "../../components/index/TransactionListMini"
 import { BudgetSummary } from "../../components/index/BudgetSummary";
 import { SavingsSummary } from "../../components/index/SavingsSummary";
 import { SubscriptionSummary } from "../../components/index/SubscriptionSummary";
+import { DebtSummary } from "../../components/index/DebtSummary";
 
 import "../../styles/index/index.css";
 
@@ -98,10 +99,9 @@ const t = createTranslations(locale);
                 </div>
             </div>
 
+            <DebtSummary client:only="react" />
             <BudgetSummary client:only="react" />
-
             <SavingsSummary client:only="react" />
-
             <SubscriptionSummary client:only="react" />
 
             <!-- Gráficos de Categorías -->

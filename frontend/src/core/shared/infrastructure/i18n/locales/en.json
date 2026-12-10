@@ -506,6 +506,14 @@
             "netPositive": "In your favor",
             "netNegative": "You owe more than you are owed"
         },
+        "dashboard": {
+            "title": "Debts",
+            "viewAll": "View debts",
+            "empty": "You have no debts recorded.",
+            "create": "Add a debt",
+            "overdueReceivable": "Overdue receivable: {{amount}}",
+            "overduePayable": "Overdue payable: {{amount}}"
+        },
         "detail": {
             "title": "Debt details",
             "amount": "Original amount",

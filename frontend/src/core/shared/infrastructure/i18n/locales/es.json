@@ -506,6 +506,14 @@
             "netPositive": "A tu favor",
             "netNegative": "Debes más de lo que te deben"
         },
+        "dashboard": {
+            "title": "Deudas",
+            "viewAll": "Ver deudas",
+            "empty": "No tienes deudas registradas.",
+            "create": "Agregar una deuda",
+            "overdueReceivable": "Por cobrar vencido: {{amount}}",
+            "overduePayable": "Por pagar vencido: {{amount}}"
+        },
         "detail": {
             "title": "Detalle de la deuda",
             "amount": "Monto original",

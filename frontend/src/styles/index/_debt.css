@@ -1,0 +1,197 @@
+.debtDashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 30px;
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: var(--global-border);
+    background: var(--global-bg);
+    box-shadow: var(--global-shadow);
+}
+
+.debtDashboard.is-loading {
+    color: var(--global-text-muted);
+    font-size: 0.9rem;
+}
+
+.debtDashboard.is-loading p {
+    margin: 0;
+}
+
+.debtDashboardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.debtDashboardTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--global-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.debtDashboardIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+}
+
+.debtDashboardLink {
+    color: var(--global-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.debtDashboardLink:hover {
+    text-decoration: underline;
+}
+
+.debtDashboardStats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.debtDashboardStats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.debtDashboardLabel {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.debtDashboardStats strong {
+    color: var(--global-text);
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.debtDashboardStats strong.receivable,
+.debtDashboardStats strong.net.positive {
+    color: var(--global-text-accept);
+}
+
+.debtDashboardStats strong.payable,
+.debtDashboardStats strong.net.negative {
+    color: var(--global-text-reject);
+}
+
+.debtDashboardStats small {
+    color: var(--global-text-muted);
+    font-size: 0.72rem;
+}
+
+.debtDashboardBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.debtDashboardBadge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.debtDashboardBadge.overdue {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.debtDashboardList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.debtDashboardList li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    background: var(--global-hover);
+}
+
+.debtDashboardItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.debtDashboardPerson {
+    color: var(--global-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.debtDashboardStatus {
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.debtDashboardStatus.pending {
+    color: #0f766e;
+    background: rgba(0, 168, 150, 0.12);
+}
+
+.debtDashboardStatus.overdue {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.debtDashboardStatus.paid {
+    color: var(--global-text-muted);
+    background: var(--global-hover);
+}
+
+.debtDashboardItemMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    color: var(--global-text-muted);
+    font-size: 0.75rem;
+}
+
+.debtDashboardItemMeta strong {
+    margin-left: auto;
+    color: var(--global-text);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 640px) {
+    .debtDashboardStats {
+        grid-template-columns: 1fr;
+    }
+}

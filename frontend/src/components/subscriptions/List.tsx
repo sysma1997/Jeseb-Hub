@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import dayjsUtc from "dayjs/plugin/utc";
 import { Icon } from "@iconify/react";
 
-import { Subscription } from "../../core/subscription/domain/Subscription";
+import { Subscription, canMarkPaid } from "../../core/subscription/domain/Subscription";
 import type { SubscriptionList, SubscriptionViewDto } 
     from "../../core/subscription/domain/Subscription";
 import type { SubscriptionRepository } 
@@ -282,9 +282,7 @@ export const List = () => {
                         </span>
                     </div>
 
-                    {subscription.active &&
-                        (subscription.status === "overdue" ||
-                            subscription.status === "today") &&
+                    {canMarkPaid(subscription) &&
                         <button type="button" className="subscriptionsPayButton"
                             disabled={payingId === subscription.id}
                             onClick={() => markPaid(subscription)}>

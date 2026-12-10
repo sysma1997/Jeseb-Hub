@@ -14,6 +14,24 @@ export const SubscriptionFrequencies: SubscriptionFrequency[] = [
     "weekly", "biweekly", "monthly", "quarterly", "semiannual", "yearly"
 ];
 
+// El pago se puede registrar desde que empieza la ventana de recordatorio,
+// no solo el dia del cobro. Sin recordatorio se conserva el comportamiento
+// anterior: solo hoy o vencida.
+export type MarkPaidCandidate = Pick<SubscriptionViewDto,
+    "active" | "status" | "daysUntil" | "reminderDaysBefore">;
+
+export const canMarkPaid = (subscription: MarkPaidCandidate): boolean => {
+    if (!subscription.active) return false;
+    if (subscription.status === "overdue" || subscription.status === "today")
+        return true;
+    if (subscription.reminderDaysBefore === undefined ||
+        subscription.reminderDaysBefore === null)
+        return false;
+
+    return subscription.daysUntil >= 0 &&
+        subscription.daysUntil <= subscription.reminderDaysBefore;
+};
+
 export class Subscription implements Base {
     public readonly name: string;
     // monto de cada cobro en decimales, como viaja por la API
